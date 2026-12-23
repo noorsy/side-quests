@@ -59,7 +59,7 @@ That is the whole setup. Anything a side quest depends on is installed with it.
 
 *Answers "how likely is this to happen?" from your own past records. Runs on your computer.*
 
-*   [🎯 Foresight](https://github.com/noorsy/foresight) - Learns from past records where you know what happened, then scores new ones with a chance from 0 to 100%, a band and the main reasons: who will pay, convert or leave
+*   [🎯 Foresight](https://github.com/noorsy/foresight) - Tells you which leads will convert, which accounts will pay and which customers are about to leave, so you know who to work first. Give it a spreadsheet of past results and it scores your new list
 
 ## 🧩 What a side quest is
 
