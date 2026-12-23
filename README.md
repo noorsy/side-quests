@@ -83,8 +83,8 @@ app, which is installed for you.
 
 ## ➕ Add a side quest
 
-Have a job you keep handing to your agent? Open an issue with the one sentence you'd type and the result
-you'd expect back. Pull requests are welcome too: copy a folder under `video/` as a starting point.
+Got an idea for a side quest? Open an issue and say what you'd type and what you'd want back. It can be
+about anything, not only video.
 
 ## 📄 License
 
