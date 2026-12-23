@@ -1,7 +1,7 @@
 {
   "name": "product-walkthrough",
-  "version": "0.2.0",
-  "description": "An app's address in, one narrated tour of the product out. Plans a route of 3 to 5 stops, then records it with Clapper Open Source.",
+  "version": "0.3.0",
+  "description": "Records your web app and turns it into a narrated video: a walkthrough of the whole product, or a tutorial for one task. Made with Clapper Open Source.",
   "skills": [
     "."
   ],
@@ -17,7 +17,9 @@
     "walkthrough",
     "product tour",
     "demo video",
-    "clapper"
+    "clapper",
+    "tutorial",
+    "how-to video"
   ],
   "dependencies": [
     "clapper"

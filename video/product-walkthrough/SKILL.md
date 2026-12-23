@@ -1,11 +1,12 @@
 ---
 name: product-walkthrough
-description: Use when someone asks for a product walkthrough, product tour, guided tour, overview video or demo video of a whole web app, as opposed to a how-to for one task. The Clapper plugin it needs installs with it.
+description: Use when someone asks for a product walkthrough, product tour, guided tour, overview or demo video of a web app, or a tutorial, how-to or step-by-step video of one task in it. The Clapper plugin it needs installs with it.
 ---
 
-# Product walkthrough
+# Product walkthrough / tutorials
 
-A side quest: an app's address in, one narrated tour of the product out. The recording, voice and film are
+A side quest: an app's address in, one narrated video out, either a tour of the whole product or a tutorial
+for one task. The recording, voice and film are
 made by [Clapper Open Source](https://github.com/TryClapper/clapper), whose walkthroughs follow one task.
 This skill turns "show the whole product" into one task Clapper can follow: a route of a few stops.
 
@@ -25,7 +26,15 @@ If it is not there, say exactly this and stop:
 
 Make the video with Clapper or not at all.
 
-## 2. Plan the route
+## 2. One task, or the whole product?
+
+- If the person named one task ("how to invite a teammate", "a tutorial on exporting a report"), it is a
+  tutorial: get the app's address if you don't have it, then go to step 5 with their task as it is.
+- If they asked for the whole product (a walkthrough, tour, overview or demo, with no single task), it is a
+  product walkthrough: continue with step 3.
+- If you can't tell which, ask: "One task, or a tour of the whole product?"
+
+## 3. Plan the route
 
 A tour is a route: 3 to 5 stops, in the order a new user would meet them, each one screen that shows one
 thing the product does.
@@ -43,7 +52,7 @@ Write each stop as a place plus what it shows:
 | Scenarios | where a test is defined |
 | Run results | what a finished run tells you |
 
-## 3. A tour looks, it doesn't change things
+## 4. A tour looks, it doesn't change things
 
 The person's real account is on screen, so a tour only opens and looks.
 
@@ -54,19 +63,22 @@ The person's real account is on screen, so a tour only opens and looks.
 - If a stop is empty in their account (no data yet), tell them and ask: skip the stop, or will they add
   sample data first.
 
-## 4. Hand over
+## 5. Hand over
 
 Invoke the walkthrough skill you found in step 1 and follow it exactly and in full: the voice, the login (the
 person logs in themselves), finding the steps, recording, the script and the film are all its job.
 
-Give it the tour as its one task, written as a single sentence in route order, for example:
+For a tutorial, give it the person's task and let it ask its own press-or-point questions.
+
+For a product walkthrough, give it the tour as its one task, written as a single sentence in route order,
+for example:
 
 > Tour the product: start on the Dashboard, open Scenarios and one scenario, then open Run results and one
 > finished run. Look only; point at buttons that change anything.
 
-When it asks for chapters, use one chapter per stop, titled with the stop's name.
+When it asks for chapters on a tour, use one chapter per stop, titled with the stop's name.
 
-## 5. Finish
+## 6. Finish
 
 Give the person the path of the mp4. Remind them in one line that the video shows their account as it is:
 for a public video, record from a test account.

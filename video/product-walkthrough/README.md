@@ -1,19 +1,21 @@
-# 🧭 Product Walkthrough
+# 🧭 Product Walkthrough / Tutorials
 
-An app's address in, one narrated tour of the product out.
+An app's address in, one narrated video out: a walkthrough of the whole product, or a tutorial for one task.
 
 ## What one looks like
 
 Inviting a teammate in [RubricHQ](https://rubrichq.io) (0:31): title card, the steps with zooms, click marks
-and captions, and the voice in time with each click. A product walkthrough looks the same, but follows a
-route of several stops. Click to watch it with sound.
+and captions, and the voice in time with each click. This one is a tutorial for one task. A product walkthrough looks the same, but follows
+a route of several stops. Click to watch it with sound.
 
 [![Watch the RubricHQ walkthrough: Settings, Teams, type the teammate's email, Send invite](https://raw.githubusercontent.com/TryClapper/clapper/main/media/walkthrough.gif)](https://tryclapper.co/examples/rubrichq-invite.mp4)
 
 ## What it does
 
-Clapper's walkthroughs follow one task, such as "invite a teammate". A product tour is wider than that.
-This skill turns "show the whole product" into one route Clapper can follow.
+**A tutorial** shows one task, such as "how to invite a teammate". You name the task and it goes straight to
+recording.
+
+**A product walkthrough** shows the whole product. For that, this skill first plans a route:
 
 1. Plans the route: 3 to 5 stops, in the order a new user meets them. If you don't name the stops, it
    reads your public site, proposes them, and waits for your yes.
@@ -32,6 +34,8 @@ This skill turns "show the whole product" into one route Clapper can follow.
 ## Use it
 
 > make a product walkthrough of app.mysite.com
+
+> make a tutorial for inviting a teammate on app.mysite.com
 
 > make a product tour of app.mysite.com: the dashboard, then scenarios, then run results
 

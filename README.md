@@ -23,7 +23,7 @@ Skills that each do one job for you: a launch video, a product walkthrough, a sc
     </td>
     <td align="center" width="33%" valign="top">
       <a href="video/product-walkthrough/"><img src="https://raw.githubusercontent.com/TryClapper/clapper/main/media/walkthrough.gif" alt="A narrated walkthrough of a web app with zooms, click marks and captions"></a><br>
-      <a href="video/product-walkthrough/"><sub><b>Product Walkthrough</b></sub></a>
+      <a href="video/product-walkthrough/"><sub><b>Product Walkthrough / Tutorials</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
       <a href="https://github.com/noorsy/foresight"><img src="docs/foresight-card.svg" alt="Foresight scores each record with a chance, a band and the main reasons"></a><br>
@@ -52,14 +52,22 @@ That is the whole setup. Anything a side quest depends on is installed with it.
 *One sentence in, one finished mp4 out. Rendered on your own computer with your own Claude, by
 [Clapper Open Source](https://github.com/TryClapper/clapper).*
 
-*   [🚀 Launch Video](video/launch-video/) - Reads your product's website, then makes a 30 to 60 second launch video in your site's own colours, fonts and logo
-*   [🧭 Product Walkthrough](video/product-walkthrough/) - Plans a tour of 3 to 5 stops through your web app, then records and narrates it, looking only and never changing your account
+*   [🚀 Launch Video](video/launch-video/) - A skill that turns your product's website into a 30 to 60 second launch video. For example, give it your site's address, and it reads the site, writes a hook, problem, fix story, and builds animated scenes in your own colours, fonts and logo, with music and sound effects. Use it for your product launch, your launch posts and your home page
+*   [🧭 Product Walkthrough / Tutorials](video/product-walkthrough/) - A skill that records your web app and turns it into a narrated video: a walkthrough of the whole product, or a tutorial for one task. For example, give it your app's address and "how to invite a teammate", log in yourself, and it finds the steps, records them and adds the voice, zooms, click marks, captions and chapters. Use the videos for onboarding, help docs and demos
 
 ### 🔮 Prediction and data
 
 *Answers "how likely is this to happen?" from your own past records. Runs on your computer.*
 
 *   [🎯 Foresight](https://github.com/noorsy/foresight) - A skill you give past records to, so it can learn from them and predict the outcome for new records, using the patterns and attributes that gave the best results in the past. For example, give it last year's accounts with who paid and who didn't, and it tells you how likely each new account is to pay. You can then send the accounts most likely to pay to your best agents, and use a different strategy for each group
+
+### 📣 Post Product Release
+
+*The jobs that start once the product is out: getting it listed, finding where people talk about it, and joining in.*
+
+*   🗂️ Directory Submissions - Finds the directories, launch sites and lists where your product belongs, and submits it to them one by one. *Coming soon*
+*   🔎 Competitor Mentions - Finds every page that mentions a competitor or ranks for "best tools to X", and sorts them by what to do next. *Coming soon*
+*   💬 Reddit Replies - Finds threads where people ask for what you built, and drafts a helpful reply in your own voice. *Coming soon*
 
 ## 🧩 What a side quest is
 
