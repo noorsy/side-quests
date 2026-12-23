@@ -65,7 +65,7 @@ That is the whole setup. Anything a side quest depends on is installed with it.
 *The jobs that start once the product is out: getting it listed, finding where people talk about it, and joining in.*
 
 *   🗂️ Directory Submissions - Finds the directories, launch sites and lists where your product belongs, and submits it to them one by one. *Coming soon*<br>`post launch` `listings`
-*   [🔎 Competitor Mentions](post-launch/competitor-mentions/) - A skill that finds every page that mentions a competitor or ranks for "best tools to X", and sorts them by what to do next. For example, tell it your product and "Loom", and it searches Google, reads each page, drops the off-topic ones, and gives you a sheet: alternatives lists to get added to, threads to reply in, videos to comment on, authors to pitch. Needs your own [Serper](https://serper.dev) key<br>`post launch` `outreach`
+*   [🔎 Competitor Mentions](competitor-mentions/) - A skill that finds every page that mentions a competitor or ranks for "best tools to X", and sorts them by what to do next. For example, tell it your product and "Loom", and it searches Google, reads each page, drops the off-topic ones, and gives you a sheet: alternatives lists to get added to, threads to reply in, videos to comment on, authors to pitch. Needs your own [Serper](https://serper.dev) key<br>`post launch` `outreach`
 *   💬 Reddit Replies - Finds threads where people ask for what you built, and drafts a helpful reply in your own voice. *Coming soon*<br>`post launch` `community`
 
 ## 🧩 What a side quest is
