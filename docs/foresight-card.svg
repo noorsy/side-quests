@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Foresight scores each record with a chance from 0 to 100 percent, a band and the main reasons.">
+  <rect width="640" height="360" rx="14" fill="#11131a"/>
+  <text x="36" y="56" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#f5f1e6">How likely is this account to pay?</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">
+    <g fill="#a9b0c3"><text x="36" y="100">Account</text><text x="170" y="100">Chance</text><text x="420" y="100">Band</text></g>
+    <rect x="36" y="112" width="568" height="1" fill="#2a3042"/>
+    <g transform="translate(0 150)">
+      <text x="36" y="0" fill="#f5f1e6">C001296</text>
+      <rect x="170" y="-14" width="200" height="16" rx="8" fill="#1b1f2b"/><rect x="170" y="-14" width="146" height="16" rx="8" fill="#5fd38d"/>
+      <text x="380" y="0" fill="#f5f1e6">73%</text><text x="440" y="0" fill="#5fd38d">High</text>
+    </g>
+    <g transform="translate(0 210)">
+      <text x="36" y="0" fill="#f5f1e6">C000297</text>
+      <rect x="170" y="-14" width="200" height="16" rx="8" fill="#1b1f2b"/><rect x="170" y="-14" width="38" height="16" rx="8" fill="#f2c14e"/>
+      <text x="380" y="0" fill="#f5f1e6">19%</text><text x="440" y="0" fill="#f2c14e">Medium</text>
+    </g>
+    <g transform="translate(0 270)">
+      <text x="36" y="0" fill="#f5f1e6">C001481</text>
+      <rect x="170" y="-14" width="200" height="16" rx="8" fill="#1b1f2b"/><rect x="170" y="-14" width="10" height="16" rx="5" fill="#e5484d"/>
+      <text x="380" y="0" fill="#f5f1e6">3%</text><text x="440" y="0" fill="#e5484d">Very low</text>
+    </g>
+  </g>
+  <text x="36" y="326" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a9b0c3">Made-up accounts, from Foresight's sample data</text>
+</svg>

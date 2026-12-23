@@ -1,0 +1,94 @@
+<a name="top"></a>
+<h1 align="center">
+  <img src="docs/banner.svg" width="100%" alt="Side Quests. Single-purpose skills for your coding agent.">
+</h1>
+
+<div align="center">
+
+Skills that each do one job for you: a launch video, a product walkthrough, a scored list of who will pay.
+
+**Free and open source.** One line to install, one sentence to use.
+
+[🚀 Run one now](#-run-one-now) · [📂 All side quests](#-browse-all-side-quests) · [➕ Add your own](#-add-a-side-quest)
+
+</div>
+
+## Featured side quests
+
+<table>
+  <tr>
+    <td align="center" width="33%" valign="top">
+      <a href="video/launch-video/"><img src="https://raw.githubusercontent.com/TryClapper/clapper/main/media/pile.gif" alt="A launch video: problems stack up, then the product clears them"></a><br>
+      <a href="video/launch-video/"><sub><b>Launch Video</b></sub></a>
+    </td>
+    <td align="center" width="33%" valign="top">
+      <a href="video/product-walkthrough/"><img src="https://raw.githubusercontent.com/TryClapper/clapper/main/media/walkthrough.gif" alt="A narrated walkthrough of a web app with zooms, click marks and captions"></a><br>
+      <a href="video/product-walkthrough/"><sub><b>Product Walkthrough</b></sub></a>
+    </td>
+    <td align="center" width="33%" valign="top">
+      <a href="https://github.com/noorsy/foresight"><img src="docs/foresight-card.svg" alt="Foresight scores each record with a chance, a band and the main reasons"></a><br>
+      <a href="https://github.com/noorsy/foresight"><sub><b>Foresight</b></sub></a>
+    </td>
+  </tr>
+</table>
+
+## 🚀 Run one now
+
+In Claude Code, add the collection, then install the side quest you want:
+
+```
+/plugin marketplace add noorsy/side-quests
+/plugin install launch-video@side-quests
+```
+
+Then ask it: *"make a launch video for mysite.com"*
+
+The two video side quests are made with [Clapper Open Source](https://github.com/TryClapper/clapper), so add
+it once:
+
+```
+/plugin marketplace add TryClapper/clapper
+/plugin install clapper@clapper
+```
+
+If you forget, the side quest tells you and stops.
+
+## 📂 Browse all side quests
+
+### 🎬 Video
+
+*One sentence in, one finished mp4 out. Rendered on your own computer with your own Claude, by
+[Clapper Open Source](https://github.com/TryClapper/clapper).*
+
+*   [🚀 Launch Video](video/launch-video/) - Reads your product's website, settles the length and the price with you, then makes a 30 to 60 second launch video in your site's own colours, fonts and logo
+*   [🧭 Product Walkthrough](video/product-walkthrough/) - Plans a tour of 3 to 5 stops through your web app, then records and narrates it, looking only and never changing your account
+
+### 🔮 Prediction and data
+
+*Answers "how likely is this to happen?" from your own past records. Runs on your computer.*
+
+*   [🎯 Foresight](https://github.com/noorsy/foresight) - Learns from past records where you know what happened, then scores new ones with a chance from 0 to 100%, a band and the main reasons: who will pay, convert or leave
+
+## 🧩 What a side quest is
+
+A side quest is a small skill with one job and one result. Each has its own folder with:
+
+| File | What it is |
+|---|---|
+| `SKILL.md` | The instructions your agent follows |
+| `README.md` | What you get, what it needs, how to ask |
+| `.claude-plugin/plugin.json` | What makes it installable on its own |
+
+Some side quests are thin on purpose: they settle the brief with you, then hand the heavy work to a full
+app such as Clapper. Each README says what it depends on.
+
+## ➕ Add a side quest
+
+Have a job you keep handing to your agent? Open an issue with the one sentence you'd type and the result
+you'd expect back. Pull requests are welcome too: copy a folder under `video/` as a starting point.
+
+## 📄 License
+
+[MIT](LICENSE). Clapper Open Source and Foresight have their own licences in their own repos.
+
+<p align="right"><a href="#top">Back to top ↑</a></p>

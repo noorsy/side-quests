@@ -1,0 +1,11 @@
+{
+  "name": "product-walkthrough",
+  "version": "0.1.0",
+  "description": "An app's address in, one narrated tour of the product out. Plans a route of 3 to 5 stops, then records it with Clapper Open Source.",
+  "skills": ["."],
+  "author": { "name": "noorsy", "url": "https://github.com/noorsy" },
+  "homepage": "https://github.com/noorsy/side-quests/tree/main/video/product-walkthrough",
+  "repository": "https://github.com/noorsy/side-quests",
+  "license": "MIT",
+  "keywords": ["video", "walkthrough", "product tour", "demo video", "clapper"]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "side-quests",
+  "owner": { "name": "noorsy", "url": "https://github.com/noorsy" },
+  "metadata": {
+    "description": "Side quests for your coding agent: single-purpose skills for launch videos, product walkthroughs and prediction."
+  },
+  "plugins": [
+    {
+      "name": "launch-video",
+      "source": "./video/launch-video",
+      "description": "One sentence in, one 30 to 60 second launch video out. Made with Clapper Open Source.",
+      "category": "video",
+      "license": "MIT"
+    },
+    {
+      "name": "product-walkthrough",
+      "source": "./video/product-walkthrough",
+      "description": "An app's address in, one narrated tour of the product out. Made with Clapper Open Source.",
+      "category": "video",
+      "license": "MIT"
+    },
+    {
+      "name": "foresight",
+      "source": { "source": "github", "repo": "noorsy/foresight" },
+      "description": "Score new records with the chance of an outcome (who will pay, convert, leave) by learning from past records. Runs locally.",
+      "category": "data",
+      "license": "MIT"
+    }
+  ]
+}
