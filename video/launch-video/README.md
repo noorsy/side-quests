@@ -2,10 +2,24 @@
 
 One sentence in, one 30 to 60 second launch video out.
 
-![A launch video: problems stack up, then the product's screens catch and fix them](https://raw.githubusercontent.com/TryClapper/clapper/main/media/pile.gif)
+## What they look like
 
-*A short style sample from Clapper, shown with a made-up product. Your video uses your own site's colours,
-fonts, logo and story, with music and sound effects.*
+Three styles, shown with made-up products. Your video uses your own site's colours, fonts, logo and story.
+
+**Pile:** the problems stack up, then the product clears them.
+
+![Pile: cards of problems stack up, then the product's screens catch and fix them](https://raw.githubusercontent.com/TryClapper/clapper/main/media/pile.gif)
+
+**Tangle:** everything the old way needs, tangled together.
+
+![Tangle: a web of systems and people testing a voice agent by hand](https://raw.githubusercontent.com/TryClapper/clapper/main/media/tangle.gif)
+
+**Dilemma:** a hard question, and everything a quick answer misses.
+
+![Dilemma: a hard question with everything that bears on it](https://raw.githubusercontent.com/TryClapper/clapper/main/media/dilemma.gif)
+
+These are short style samples, not full videos. A video you make is 30 to 60 seconds, with music and sound
+effects.
 
 ## What it does
 

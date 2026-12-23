@@ -2,10 +2,13 @@
 
 An app's address in, one narrated tour of the product out.
 
-[![A narrated walkthrough of a web app with zooms, click marks and captions](https://raw.githubusercontent.com/TryClapper/clapper/main/media/walkthrough.gif)](https://tryclapper.co/examples/rubrichq-invite.mp4)
+## What one looks like
 
-*A Clapper walkthrough of one task in RubricHQ. A product walkthrough looks the same, but follows a route
-of several stops. Click to watch with sound.*
+Inviting a teammate in [RubricHQ](https://rubrichq.io) (0:31): title card, the steps with zooms, click marks
+and captions, and the voice in time with each click. A product walkthrough looks the same, but follows a
+route of several stops. Click to watch it with sound.
+
+[![Watch the RubricHQ walkthrough: Settings, Teams, type the teammate's email, Send invite](https://raw.githubusercontent.com/TryClapper/clapper/main/media/walkthrough.gif)](https://tryclapper.co/examples/rubrichq-invite.mp4)
 
 ## What it does
 
