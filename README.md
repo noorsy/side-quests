@@ -11,7 +11,7 @@ will pay.
 
 **Free and open source.** One line to install, one sentence to use.
 
-[🚀 Run one now](#-run-one-now) · [📂 All side quests](#-browse-all-side-quests) · [➕ Add your own](#-add-a-side-quest)
+[🚀 Run one now](#-run-one-now) · [📂 All side quests](#-browse-all-side-quests) · [📦 Apps](#-apps) · [➕ Add your own](#-add-a-side-quest)
 
 </div>
 
@@ -69,6 +69,12 @@ That is the whole setup. Anything a side quest depends on is installed with it.
 *Learn from your own past data to predict what happens next, so you know where your time should go.*
 
 *   [🎯 Foresight](https://github.com/noorsy/foresight) - A skill you give past records to, so it can learn from them and predict the outcome for new records, using the patterns and attributes that gave the best results in the past. For example, give it last year's accounts with who paid and who didn't, and it tells you how likely each new account is to pay. You can then send the accounts most likely to pay to your best agents, and use a different strategy for each group<br><img src="https://img.shields.io/badge/collections-475569?style=for-the-badge" alt="collections"> <img src="https://img.shields.io/badge/sales-475569?style=for-the-badge" alt="sales"> <img src="https://img.shields.io/badge/churn-475569?style=for-the-badge" alt="churn">
+
+## 📦 Apps
+
+*Full open-source apps you run yourself, not skills. Each lives in its own repo.*
+
+*   [🌐 Clapper Browser](https://github.com/TryClapper/clapper-browser) - Open-source cloud browsers for AI agents, on your own machines. It runs many real Chrome browsers on one server, each in its own locked-down container, behind one small API. Your agent connects with Playwright as it would to a local Chrome. When it hits a sign-in, a one-time code or a CAPTCHA, a person gets a live view link, finishes it in their own tab, and the agent carries on. No per-minute bill, and no browser data leaves your machines. Use it for automated screen recordings of your product, automated testing and QA, and AI agents that work inside web apps<br><img src="https://img.shields.io/badge/ai_agents-475569?style=for-the-badge" alt="ai agents"> <img src="https://img.shields.io/badge/browser_automation-475569?style=for-the-badge" alt="browser automation"> <img src="https://img.shields.io/badge/screen_recording-475569?style=for-the-badge" alt="screen recording"> <img src="https://img.shields.io/badge/testing_and_QA-475569?style=for-the-badge" alt="testing and QA"> <img src="https://img.shields.io/badge/self_hosted-475569?style=for-the-badge" alt="self hosted"><br><img src="https://img.shields.io/badge/Alternative_to-11131a?style=for-the-badge" alt="Alternative to"> <img src="https://img.shields.io/badge/Browserbase-f2c14e?style=for-the-badge&labelColor=f2c14e&color=f2c14e" alt="Browserbase"> <img src="https://img.shields.io/badge/Steel-f2c14e?style=for-the-badge&labelColor=f2c14e&color=f2c14e" alt="Steel"> <img src="https://img.shields.io/badge/Browser_Use-f2c14e?style=for-the-badge&labelColor=f2c14e&color=f2c14e" alt="Browser Use"> <img src="https://img.shields.io/badge/Kernel-f2c14e?style=for-the-badge&labelColor=f2c14e&color=f2c14e" alt="Kernel">
 
 ## 🧩 What a side quest is
 
