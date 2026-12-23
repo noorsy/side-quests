@@ -25,8 +25,7 @@ effects.
 
 1. Settles the brief: your website, the whole product or one feature, 30 or 60 seconds.
 2. Tells you the price and waits for your yes.
-3. Hands over to [Clapper Open Source](https://github.com/TryClapper/clapper), which writes the story, shows
-   you the storyboard, and renders the mp4.
+3. Writes the story, shows you the storyboard, and renders the mp4.
 
 ## Install
 

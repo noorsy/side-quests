@@ -21,8 +21,8 @@ recording.
    reads your public site, proposes them, and waits for your yes.
 2. Keeps your account safe: the tour opens and looks. At a button that would create, send or delete
    something, the video points at it and does not press it.
-3. Hands over to [Clapper Open Source](https://github.com/TryClapper/clapper), which opens the app, lets you
-   log in yourself, records the route and makes the film with one chapter per stop.
+3. Opens the app, lets you log in yourself, records the route and makes the film with one chapter per
+   stop.
 
 ## Install
 
