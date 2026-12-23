@@ -39,10 +39,42 @@ for r in rows:
             r[k] = v[1:]
 
 
+def host_of(u):  # one way to read a host, used for every comparison
+    u = (u or "").strip()
+    h = (urlparse(u if "//" in u else "https://" + u).hostname or "").lower().rstrip(".")
+    return h[4:] if h.startswith("www.") else h
+
+
+def on_list(u, names):
+    h = host_of(u)
+    return bool(h) and any(h == n or h.endswith("." + n) for n in names)
+
+
+def public_url(u):  # only fetch public web pages: http(s), never local or private addresses
+    import ipaddress, socket
+    p = urlparse(u)
+    if p.scheme not in ("http", "https") or not p.hostname:
+        raise ValueError("not a web address")
+    for info in socket.getaddrinfo(p.hostname, p.port or (443 if p.scheme == "https" else 80)):
+        ip = ipaddress.ip_address(info[4][0].split("%")[0])
+        if not ip.is_global:
+            raise ValueError("private or local address")
+    return u
+
+
+class _Hop(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, hdrs, newurl):
+        public_url(newurl)
+        return super().redirect_request(req, fp, code, msg, hdrs, newurl)
+
+
+def fetch(u, headers, timeout):
+    return urllib.request.build_opener(_Hop).open(urllib.request.Request(public_url(u), headers=headers), timeout=timeout)
+
+
 def get(url):
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
-        return urllib.request.urlopen(req, timeout=20).read(1_500_000).decode("utf-8", "replace")
+        return fetch(url, {"User-Agent": UA}, 20).read(1_500_000).decode("utf-8", "replace")
     except Exception:
         return ""
 

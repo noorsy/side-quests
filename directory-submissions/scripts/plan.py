@@ -69,8 +69,18 @@ def group(k):
 
 def dom(u):
     from urllib.parse import urlparse
-    h = urlparse(u).netloc.lower()
+    u = (u or "").strip()
+    h = (urlparse(u if "//" in u else "https://" + u).hostname or "").lower().rstrip(".")
     return h[4:] if h.startswith("www.") else h
+
+
+def never_list(work):
+    import re
+    k = os.path.join(work, "listing-kit.md")
+    if not os.path.exists(k):
+        return []
+    m = re.search(r"^\s*-\s*Sites never to submit to[^:\n]*:\s*(.*)$", open(k).read(), re.I | re.M)
+    return [dom(w) for w in re.split(r"[,;\s]+", m.group(1) if m else "") if "." in w]
 
 
 args = sys.argv[1:]
@@ -119,6 +129,11 @@ else:
         added += 1
     print(f"added {added} known directories" + (f" ({', '.join(kinds)})" if kinds else ""))
 
+never = never_list(work)
+for r in rows:
+    h = dom(r.get("Submit URL"))
+    if never and h and any(h == n or h.endswith("." + n) for n in never) and r.get("Status", "Not started") in ("", "Not started"):
+        r["Status"] = "Skip (on your never list)"
 order = {v: i for i, (_, v, _) in enumerate(GROUPS)}
 rows.sort(key=lambda r: (r.get("Status", "Not started") not in ("", "Not started"), order.get(r.get("Verdict"), 99)))
 with open(tpath, "w", newline="", encoding="utf-8-sig") as f:

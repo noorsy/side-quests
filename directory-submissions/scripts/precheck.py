@@ -26,6 +26,39 @@ def safe(v):
     return "'" + v if v[:1] in START or v.lstrip()[:1] in START[:4] else v
 
 
+def host_of(u):  # one way to read a host, used for every comparison
+    u = (u or "").strip()
+    h = (urlparse(u if "//" in u else "https://" + u).hostname or "").lower().rstrip(".")
+    return h[4:] if h.startswith("www.") else h
+
+
+def on_list(u, names):
+    h = host_of(u)
+    return bool(h) and any(h == n or h.endswith("." + n) for n in names)
+
+
+def public_url(u):  # only fetch public web pages: http(s), never local or private addresses
+    import ipaddress, socket
+    p = urlparse(u)
+    if p.scheme not in ("http", "https") or not p.hostname:
+        raise ValueError("not a web address")
+    for info in socket.getaddrinfo(p.hostname, p.port or (443 if p.scheme == "https" else 80)):
+        ip = ipaddress.ip_address(info[4][0].split("%")[0])
+        if not ip.is_global:
+            raise ValueError("private or local address")
+    return u
+
+
+class _Hop(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, hdrs, newurl):
+        public_url(newurl)
+        return super().redirect_request(req, fp, code, msg, hdrs, newurl)
+
+
+def fetch(u, headers, timeout):
+    return urllib.request.build_opener(_Hop).open(urllib.request.Request(public_url(u), headers=headers), timeout=timeout)
+
+
 def kit_field(text, name):
     m = re.search(r"^\s*-\s*%s[^:\n]*:\s*(.*)$" % re.escape(name), text, re.I | re.M)
     return m.group(1).strip() if m else ""
@@ -36,7 +69,7 @@ if not os.path.exists(kpath):
     sys.exit(f"No listing kit at {kpath}: make it first (step 1).")
 kit = open(kpath).read()
 words = [w.strip().lower() for w in re.split(r"[,;]", kit_field(kit, "Categories") + "," + kit_field(kit, "Tags")) if len(w.strip()) > 2]
-never = [w.strip().lower() for w in re.split(r"[,;\s]+", kit_field(kit, "Sites never to submit to")) if "." in w]
+never = [host_of(w) for w in re.split(r"[,;\s]+", kit_field(kit, "Sites never to submit to")) if "." in w]
 badges_ok = kit_field(kit, "Badges or backlinks").lower().startswith("yes")
 
 tpath = os.path.join(work, "tracker.csv")
@@ -56,19 +89,22 @@ def check(r):
     url = r.get("Submit URL") or ""
     url = url if url.startswith("http") else "https://" + url
     out = {}
-    host = urlparse(url).netloc.lower().replace("www.", "")
-    if any(host == n or host.endswith("." + n) for n in never):
+    host = host_of(url)
+    if on_list(url, never):
         out.update(Page="not checked", Verdict="Skip (on your never list)")
         return out
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en"})
-        resp = urllib.request.urlopen(req, timeout=25)
+        resp = fetch(url, {"User-Agent": UA, "Accept-Language": "en"}, 25)
         raw = resp.read(2_000_000).decode("utf-8", "replace")
         final = resp.geturl()
+        if on_list(final, never):
+            return {"Page": "redirects to a site on your never list", "Verdict": "Skip (on your never list)"}
     except urllib.error.HTTPError as e:
         if e.code in (404, 410):
             return {"Page": f"dead ({e.code})", "Verdict": f"Skip (dead page, {e.code})"}
         return {"Page": f"blocked us ({e.code})", "Verdict": "Check in the browser (could not pre-check)"}
+    except ValueError as e:
+        return {"Page": f"not fetched ({e})", "Verdict": "Skip (not a public web page)"}
     except Exception as e:
         return {"Page": f"could not load ({str(e)[:40]})", "Verdict": "Check in the browser (could not pre-check)"}
     fpath = urlparse(final).path.rstrip("/")
@@ -133,7 +169,10 @@ def check(r):
     return out
 
 
-todo = [r for r in rows if redo or not r.get("Verdict")]
+for r in rows:
+    if r.get("Status", "Not started") in ("", "Not started") and on_list(r.get("Submit URL"), never):
+        r["Verdict"], r["Status"] = "Skip (on your never list)", "Skip (on your never list)"
+todo = [r for r in rows if (redo or not r.get("Verdict")) and not r.get("Status", "").startswith("Skip")]
 with ThreadPoolExecutor(8) as ex:
     for r, res in zip(todo, ex.map(check, todo)):
         r.update(res)

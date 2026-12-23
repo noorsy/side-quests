@@ -93,7 +93,9 @@ uses the default."
   ```bash
   python3 -I $S/plan.py <work folder> --skip yourstep,badge,paid,launchday
   ```
-  Those rows get Status "Skipped by you (badge required)" etc.
+  Those rows get Status "Skipped by you (badge required)" etc. Every run of plan.py also marks sites on
+  the kit's "Sites never to submit to" list as "Skip (on your never list)", so run it after the kit's
+  Decisions are filled in.
 - Make or connect the shared sheet (see "The shared sheet") so the skipped rows show there from the start.
 - If their reply leaves a required fact blank, sites that require it get "Person to submit (needs <fact>)"
   when you reach them; don't ask again.
