@@ -8,6 +8,7 @@ site:<directory> "<your domain>" (1 Serper credit per row; key from SERPER_API_K
 ~/.config/side-quests/serper.env). A found listing sets Status "Live" and fills Listing URL.
 Then prints what's still waiting on you (the "What you need to do" column).
 """
+import http.client, ssl
 import csv, json, os, re, sys, urllib.parse, urllib.request
 from urllib.parse import urlparse
 
@@ -50,16 +51,46 @@ def on_list(u, names):
     return bool(h) and any(h == n or h.endswith("." + n) for n in names)
 
 
-def public_url(u):  # only fetch public web pages: http(s), never local or private addresses
-    import ipaddress, socket
+def public_url(u):  # only fetch public web pages: http(s), plain host names, never local or private addresses
     p = urlparse(u)
-    if p.scheme not in ("http", "https") or not p.hostname:
+    if p.scheme not in ("http", "https") or not p.hostname or "@" in p.netloc:
         raise ValueError("not a web address")
-    for info in socket.getaddrinfo(p.hostname, p.port or (443 if p.scheme == "https" else 80)):
-        ip = ipaddress.ip_address(info[4][0].split("%")[0])
-        if not ip.is_global:
-            raise ValueError("private or local address")
+    if not re.fullmatch(r"[A-Za-z0-9.-]+(:\d+)?|\[[0-9A-Fa-f:.]+\](:\d+)?", p.netloc):
+        raise ValueError("unusual host name")
     return u
+
+
+def _check_peer(sock):  # the address actually connected to, so a changed DNS answer can't slip through
+    import ipaddress
+    ip = ipaddress.ip_address(sock.getpeername()[0].split("%")[0])
+    if not ip.is_global:
+        sock.close()
+        raise ValueError("private or local address")
+
+
+class _Conn(http.client.HTTPConnection):
+    def connect(self):
+        super().connect()
+        _check_peer(self.sock)
+
+
+class _SConn(http.client.HTTPSConnection):
+    def connect(self):
+        http.client.HTTPConnection.connect(self)  # plain TCP first, check the peer, then TLS
+        _check_peer(self.sock)
+        if self._tunnel_host:
+            self._tunnel()
+        self.sock = self._context.wrap_socket(self.sock, server_hostname=self._tunnel_host or self.host)
+
+
+class _H(urllib.request.HTTPHandler):
+    def http_open(self, req):
+        return self.do_open(_Conn, req)
+
+
+class _HS(urllib.request.HTTPSHandler):
+    def https_open(self, req):
+        return self.do_open(_SConn, req, context=self._context)
 
 
 class _Hop(urllib.request.HTTPRedirectHandler):
@@ -68,8 +99,9 @@ class _Hop(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, hdrs, newurl)
 
 
-def fetch(u, headers, timeout):
-    return urllib.request.build_opener(_Hop).open(urllib.request.Request(public_url(u), headers=headers), timeout=timeout)
+def fetch(u, headers, timeout):  # no proxies, so the connection goes straight to the checked address
+    op = urllib.request.build_opener(urllib.request.ProxyHandler({}), _H, _HS(context=ssl.create_default_context()), _Hop)
+    return op.open(urllib.request.Request(public_url(u), headers=headers), timeout=timeout)
 
 
 def get(url):
