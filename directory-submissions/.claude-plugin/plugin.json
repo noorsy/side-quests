@@ -1,0 +1,22 @@
+{
+  "name": "directory-submissions",
+  "version": "0.1.0",
+  "description": "Lists your product on directories, review sites and lists: makes a listing kit, pre-checks each site, submits one by one in your browser and shares every outcome in a sheet. Free listings only, no passwords, no CAPTCHAs.",
+  "skills": [
+    "."
+  ],
+  "author": {
+    "name": "noorsy",
+    "url": "https://github.com/noorsy"
+  },
+  "homepage": "https://github.com/noorsy/side-quests/tree/main/directory-submissions",
+  "repository": "https://github.com/noorsy/side-quests",
+  "license": "MIT",
+  "keywords": [
+    "directories",
+    "listings",
+    "backlinks",
+    "launch",
+    "post launch"
+  ]
+}

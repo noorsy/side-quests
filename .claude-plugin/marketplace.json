@@ -46,6 +46,13 @@
       "license": "MIT"
     },
     {
+      "name": "directory-submissions",
+      "source": "./directory-submissions",
+      "description": "Finds the directories, review sites and lists where your product belongs, checks each one first, and submits it one by one in your browser, sharing every outcome in a sheet. Free listings only.",
+      "category": "marketing",
+      "license": "MIT"
+    },
+    {
       "name": "clapper",
       "source": {
         "source": "github",
