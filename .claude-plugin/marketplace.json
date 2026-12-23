@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "launch-video",
-      "source": "./video/launch-video",
+      "source": "./launch-video",
       "description": "One sentence in, one 30 to 60 second launch video out. Made with Clapper Open Source.",
       "category": "video",
       "license": "MIT",
@@ -20,7 +20,7 @@
     },
     {
       "name": "product-walkthrough",
-      "source": "./video/product-walkthrough",
+      "source": "./product-walkthrough",
       "description": "Records your web app and turns it into a narrated video: a walkthrough of the whole product, or a tutorial for one task. Made with Clapper Open Source.",
       "category": "video",
       "license": "MIT",
