@@ -1,7 +1,7 @@
 {
   "name": "competitor-mentions",
   "version": "0.1.0",
-  "description": "Finds every page that mentions a competitor or ranks for \"best tools to X\", trims the off-topic ones and sorts the rest into an outreach sheet: pitch the author, get listed, reply in the thread, or skip.",
+  "description": "Finds every page that mentions a competitor or ranks for \"best tools to X\" and sorts them into an outreach sheet, to get backlinks, reviews and listings: pitch the author, get listed, reply in the thread, or skip.",
   "skills": [
     "."
   ],

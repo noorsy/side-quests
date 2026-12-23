@@ -7,6 +7,10 @@ Give it your product and your competitors. You get back a spreadsheet of the pag
 compare, review and ask about tools like yours. These are the lists to get added to, the threads to reply in,
 the videos to comment on and the authors to pitch.
 
+**Use it to get backlinks.** Every page on the list already ranks on Google for your competitor's name or for
+"best tools to X". Each one that adds you is a link from a page your buyers already find, which helps your
+own site rank for the same searches.
+
 ## What it gives you
 
 One Excel spreadsheet (`results.xlsx`), or a Google Sheet if you have the Google Drive connector. Every

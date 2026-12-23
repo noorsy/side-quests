@@ -41,7 +41,7 @@
     {
       "name": "competitor-mentions",
       "source": "./competitor-mentions",
-      "description": "Finds every page that mentions a competitor or ranks for \"best tools to X\", and sorts them by what to do next. Uses your own Serper key.",
+      "description": "Finds every page that mentions a competitor or ranks for \"best tools to X\", and sorts them by what to do next: get backlinks, reviews and listings. Uses your own Serper key.",
       "category": "marketing",
       "license": "MIT"
     },
