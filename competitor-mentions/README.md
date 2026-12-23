@@ -52,6 +52,8 @@ fills them in wherever the page shows them.
 |---|---|
 | Priority | 1 = recent and there's a way in (or it's a thread or video). 2 = older, or no contact yet. 3 = skip |
 | Action | What to do: pitch the author, add your product on the directory, reply in the thread, comment on the video, submit through the site's form, or skip |
+| Reachable | Whether there's a way in: a named author, a contact page, a submit form, a thread to reply in, a video to comment on, a directory to list yourself on, or "not yet" |
+| Reason | One line on why the page is worth it, e.g. "Alternatives list on supercut.ai by (author's name); named author, so reachable. Names Loom, Tella, Screen Studio, Zight." |
 | Type | Alternatives list, vs page, best-tools list, review, thread, video, directory, social post, competitor's own page... |
 | Page title, URL, Site | The page itself |
 | Author, Author link | Taken from the page's own data, when it has it |

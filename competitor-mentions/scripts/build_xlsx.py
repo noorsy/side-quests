@@ -16,7 +16,7 @@ rows = json.load(open(os.path.join(out, "rows.json")))
 trimmed = json.load(open(os.path.join(out, "trimmed.json")))
 order = brief.get("tab_order") or list(dict.fromkeys(s["tab"] for s in brief["searches"]))
 
-H = ["Priority", "Action", "Type", "Page title", "URL", "Site", "Author", "Author link", "LinkedIn on page",
+H = ["Priority", "Action", "Reachable", "Reason", "Type", "Page title", "URL", "Site", "Author", "Author link", "LinkedIn on page",
      "Email on page", "Competitors named", "Published / updated", "Best Google rank", "Searches it showed up in",
      "Page check", "Source", "Status", "Notes"]
 wb = openpyxl.Workbook()
@@ -32,7 +32,7 @@ for t in order:
     tabs[t] = ws
 for r in rows:
     t = next((x for x in order if x in r["tabs"]), r["tabs"][0])
-    tabs[t].append([r["priority"], r["action"], r["type"], r["title"], r["url"], r["site"], r["author"], r["author_link"],
+    tabs[t].append([r["priority"], r["action"], r.get("reachable", ""), r.get("reason", ""), r["type"], r["title"], r["url"], r["site"], r["author"], r["author_link"],
                     r["linkedin"], r["email"], r["named"], r["date"], ("" if r["rank"] == 999 else r["rank"]), r["searches"], r["read"], r.get("source", "Google search"), "Not started", r.get("notes", "")])
 
 for path in sys.argv[3:]:
@@ -54,7 +54,7 @@ for t in trimmed:
 bold, fill = Font(bold=True), PatternFill("solid", fgColor="EEEEEE")
 link = Font(color="0563C1", underline="single")
 WIDTH = {"Action": 34, "Type": 20, "Page title": 50, "Page title ": 50, "URL": 45, "Why it was dropped": 40,
-         "Searches it showed up in": 30, "Searches": 30, "Page check": 24, "Competitors named": 22}
+         "Searches it showed up in": 30, "Reason": 50, "Reachable": 22, "Searches": 30, "Page check": 24, "Competitors named": 22}
 for ws in wb.worksheets[1:]:
     head = [c.value for c in ws[1]]
     for c in ws[1]:

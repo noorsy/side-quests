@@ -111,6 +111,8 @@ research agent that finds pages Google search misses.
 
 - **Threads stay in.** Reddit, Quora, Indie Hackers, Stack Exchange, dev.to: "Reply in the thread (as
   yourself, helpful first)". Videos: "Comment, or pitch the creator".
+- **Reachable / Reason:** whether there's someone to pitch or a place to act (a named author, a contact
+  page, a submit form, a thread, a directory), and one line on why the page is worth it.
 - **Priority:** 1 = a way in and recent (or a thread or video); 2 = older or no contact yet; 3 = skip
   (competitor's own page, store page, someone else's product page, docs).
 - **Contacts:** only what the page shows. An email or LinkedIn "on page" may be the company's, so it says so.

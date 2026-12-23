@@ -191,7 +191,28 @@ for url, hs in hits.items():
         pri = 1
     else:
         pri = 2
+    # --- reachable: is there someone to pitch or a place to act? and one line on why the page is worth it ---
+    on = f"{typ} on {dom}" + (f" by {an}" if an else "")
+    if action.startswith("Skip"):
+        reach, why = "Skip", f"{on}; {action[5:].strip(' ()') or 'not a page that lists tools'}."
+    elif typ in ("Thread / Q&A", "Social post"):
+        reach, why = "Yes, reply in public", f"{on}; anyone can reply, so reachable."
+    elif typ == "Video":
+        reach, why = "Yes, comment or pitch the creator", f"{on}; the channel can be commented on or pitched."
+    elif typ == "Directory / review site":
+        reach, why = "Yes, list yourself", f"{on}; you can add your own product there."
+    elif action.startswith("Submit"):
+        reach, why = "Yes, form on the page", f"{on}; the page links to a submit/suggest form."
+    elif an:
+        reach, why = "Yes, named author", f"{on}; named author, so reachable."
+    elif p.get("contact"):
+        reach, why = "Yes, contact page", f"{on}; no named author, but the site has a contact page."
+    else:
+        reach, why = "Not yet: no author or contact found", f"{on}; no author or contact on the page, find one first."
+    if named:
+        why += f" Names {', '.join(named[:4])}{' and more' if len(named) > 4 else ''}."
     rows.append({
+        "reachable": reach, "reason": why,
         "tab": tabs[0] if len(tabs) == 1 else tabs[0], "tabs": tabs, "priority": pri, "action": action, "type": typ,
         "title": title[:160], "url": url, "site": dom, "author": an, "author_link": au,
         "linkedin": " ".join(p.get("linkedin", [])[:2]), "email": " ".join(p.get("mailto", [])[:2]),
