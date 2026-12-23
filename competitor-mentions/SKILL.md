@@ -92,15 +92,17 @@ re-run `fetch.py` and `classify.py` (no new credits). Make each fix a general ru
 
 ```bash
 mkdir -p final && cp rows.json trimmed.json final/
-python3 -I $S/build_xlsx.py brief.json final   # -> final/results.xlsx
+python3 -I $S/build_xlsx.py brief.json final   # -> final/results.csv, trimmed.csv, results.xlsx
 ```
 
-`build_xlsx.py` needs `openpyxl`. If it is missing, run it with `uv run --with openpyxl python ...` or ask
-before installing it.
+It always writes `final/results.csv` (every kept link, with a Tab column) and `final/trimmed.csv`; these
+need nothing installed. The `.xlsx` needs `openpyxl`: if it is missing, the script says so after writing the
+CSVs; run it again with `uv run --with openpyxl python ...`, or ask before installing it.
 
-The result is `final/results.xlsx`: a "Read me" tab, one tab per search group, and the trimmed pages for a
-spot-check. If a Google Drive connector is available and the person wants a Google Sheet, upload it there
-(it converts to a Sheet) and read one tab back to check it landed.
+`final/results.xlsx` has a "Read me" tab, one tab per search group, and the trimmed pages for a spot-check.
+No Google account is needed: tell the person where the files are (they open in Excel, Numbers, LibreOffice,
+or File > Import in Google Sheets). Only if a Google Drive connector is available and the person wants a
+Google Sheet, upload the .xlsx there (it converts to a Sheet) and read one tab back to check it landed.
 
 To add rows from elsewhere (a research agent's list, an older sheet), turn them into the same shape as
 `rows.json`, set `source`, drop URLs already there (compare without `https://`, `www.` and a trailing `/`),

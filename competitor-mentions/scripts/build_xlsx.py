@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Write the results to an .xlsx with one tab per search group, ready to upload as a Google Sheet.
+"""Write the results to results.csv (always) and results.xlsx (one tab per search group, ready to upload
+as a Google Sheet). The CSV needs nothing installed; the .xlsx needs openpyxl.
 
 Usage: build_xlsx.py BRIEF.json OUT_DIR [EXTRA.json ...]
 Each URL goes on the first of its tabs in brief["tab_order"].
 EXTRA.json (optional): {"tab": "...", "header": [...], "rows": [[...], ...]} for tabs that come
-from elsewhere (e.g. the tool-submissions research). Writes OUT_DIR/results.xlsx.
+from elsewhere (e.g. the tool-submissions research); they go in the .xlsx only.
+Writes OUT_DIR/results.csv, OUT_DIR/trimmed.csv and OUT_DIR/results.xlsx.
 """
-import json, os, sys
-import openpyxl
-from openpyxl.styles import Font, PatternFill
+import csv, json, os, sys
 
 brief = json.load(open(sys.argv[1]))
 out = sys.argv[2]
@@ -19,6 +19,36 @@ order = brief.get("tab_order") or list(dict.fromkeys(s["tab"] for s in brief["se
 H = ["Priority", "Action", "Reachable", "Reason", "Type", "Page title", "URL", "Site", "Author", "Author link", "LinkedIn on page",
      "Email on page", "Competitors named", "Published / updated", "Best Google rank", "Searches it showed up in",
      "Page check", "Source", "Status", "Notes"]
+def cells(r):
+    return [r["priority"], r["action"], r.get("reachable", ""), r.get("reason", ""), r["type"], r["title"], r["url"], r["site"], r["author"], r["author_link"],
+            r["linkedin"], r["email"], r["named"], r["date"], ("" if r["rank"] == 999 else r["rank"]), r["searches"], r["read"], r.get("source", "Google search"), "Not started", r.get("notes", "")]
+
+
+def tab_of(r):
+    return next((x for x in order if x in r["tabs"]), r["tabs"][0])
+
+
+# CSV first: one file with every kept link (a Tab column says which tab it belongs on), one with the trimmed ones.
+# utf-8-sig so Excel opens accents and dashes correctly.
+with open(os.path.join(out, "results.csv"), "w", newline="", encoding="utf-8-sig") as f:
+    w = csv.writer(f)
+    w.writerow(["Tab"] + H)
+    for r in sorted(rows, key=lambda r: (order.index(tab_of(r)) if tab_of(r) in order else 99, r["priority"], r["rank"])):
+        w.writerow([tab_of(r)] + cells(r))
+with open(os.path.join(out, "trimmed.csv"), "w", newline="", encoding="utf-8-sig") as f:
+    w = csv.writer(f)
+    w.writerow(["Why it was dropped", "Page title", "URL", "Searches"])
+    for t in trimmed:
+        w.writerow([t["why"], t["title"], t["url"], t["searches"]])
+print(os.path.join(out, "results.csv"), len(rows), "rows;", os.path.join(out, "trimmed.csv"), len(trimmed), "rows")
+
+try:
+    import openpyxl
+    from openpyxl.styles import Font, PatternFill
+except ImportError:
+    sys.exit("openpyxl is not installed, so only the CSV files were written. For the .xlsx too, run this again with "
+             "`uv run --with openpyxl python build_xlsx.py ...` or install openpyxl.")
+
 wb = openpyxl.Workbook()
 readme = wb.active
 readme.title = "Read me"
@@ -31,9 +61,7 @@ for t in order:
     ws.append(H)
     tabs[t] = ws
 for r in rows:
-    t = next((x for x in order if x in r["tabs"]), r["tabs"][0])
-    tabs[t].append([r["priority"], r["action"], r.get("reachable", ""), r.get("reason", ""), r["type"], r["title"], r["url"], r["site"], r["author"], r["author_link"],
-                    r["linkedin"], r["email"], r["named"], r["date"], ("" if r["rank"] == 999 else r["rank"]), r["searches"], r["read"], r.get("source", "Google search"), "Not started", r.get("notes", "")])
+    tabs[tab_of(r)].append(cells(r))
 
 for path in sys.argv[3:]:
     ex = json.load(open(path))

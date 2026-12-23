@@ -13,8 +13,15 @@ own site rank for the same searches.
 
 ## What it gives you
 
-One Excel spreadsheet (`results.xlsx`), or a Google Sheet if you have the Google Drive connector. Every
-link in it is clickable (the page, the author, LinkedIn, email), each tab has filters so you can sort by
+Files on your computer, no Google account needed:
+
+- **`results.xlsx`**: the spreadsheet, one tab per search group. Opens in Excel, Numbers or LibreOffice, or
+  import it into Google Sheets (File > Import). With the Google Drive connector, it's uploaded as a Google
+  Sheet for you.
+- **`results.csv`**: every kept link in one file, with a Tab column. Needs nothing installed to make or open.
+- **`trimmed.csv`**: the links that were dropped, and why.
+
+In the spreadsheet every link is clickable (the page, the author, LinkedIn, email), each tab has filters so you can sort by
 priority or action, and dead pages (404, 410, or redirected to a home page) are already taken out.
 
 The tabs:
@@ -142,7 +149,7 @@ sheet.
 |---|---|
 | Claude Code | It is a Claude Code skill |
 | Python 3.9 or newer | The scripts that search, read and sort the pages |
-| `openpyxl` | Writes the spreadsheet (`uv run --with openpyxl` works without installing it) |
+| `openpyxl` (optional) | Writes the `.xlsx` (`uv run --with openpyxl` works without installing it). Without it you still get the CSVs |
 | A [Serper](https://serper.dev) API key | Google search results, from your own account |
 
 ## What it costs
