@@ -19,6 +19,14 @@ order = brief.get("tab_order") or list(dict.fromkeys(s["tab"] for s in brief["se
 H = ["Priority", "Action", "Reachable", "Reason", "Type", "Page title", "URL", "Site", "Author", "Author link", "LinkedIn on page",
      "Email on page", "Competitors named", "Published / updated", "Best Google rank", "Searches it showed up in",
      "Page check", "Source", "Status", "Notes"]
+FORMULA_START = ("=", "+", "-", "@", "\t", "\r", "\n")
+
+
+def safe(v):
+    """Page titles, authors etc. come from other people's websites: never let one run as a spreadsheet formula."""
+    return "'" + v if isinstance(v, str) and v[:1] in FORMULA_START or isinstance(v, str) and v.lstrip()[:1] in FORMULA_START[:4] else v
+
+
 def cells(r):
     return [r["priority"], r["action"], r.get("reachable", ""), r.get("reason", ""), r["type"], r["title"], r["url"], r["site"], r["author"], r["author_link"],
             r["linkedin"], r["email"], r["named"], r["date"], ("" if r["rank"] == 999 else r["rank"]), r["searches"], r["read"], r.get("source", "Google search"), "Not started", r.get("notes", "")]
@@ -34,12 +42,12 @@ with open(os.path.join(out, "results.csv"), "w", newline="", encoding="utf-8-sig
     w = csv.writer(f)
     w.writerow(["Tab"] + H)
     for r in sorted(rows, key=lambda r: (order.index(tab_of(r)) if tab_of(r) in order else 99, r["priority"], r["rank"])):
-        w.writerow([tab_of(r)] + cells(r))
+        w.writerow([safe(v) for v in [tab_of(r)] + cells(r)])
 with open(os.path.join(out, "trimmed.csv"), "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f)
     w.writerow(["Why it was dropped", "Page title", "URL", "Searches"])
     for t in trimmed:
-        w.writerow([t["why"], t["title"], t["url"], t["searches"]])
+        w.writerow([safe(v) for v in (t["why"], t["title"], t["url"], t["searches"])])
 print(os.path.join(out, "results.csv"), len(rows), "rows;", os.path.join(out, "trimmed.csv"), len(trimmed), "rows")
 
 try:
@@ -78,6 +86,13 @@ tr = wb.create_sheet("Trimmed (spot-check)")
 tr.append(["Why it was dropped", "Page title", "URL", "Searches"])
 for t in trimmed:
     tr.append([t["why"], t["title"], t["url"], t["searches"]])
+
+# keep every text cell as text (openpyxl would store a string starting with "=" as a formula)
+for ws in wb.worksheets:
+    for row in ws.iter_rows():
+        for c in row:
+            if isinstance(c.value, str) and c.value[:1] == "=":
+                c.data_type = "s"
 
 bold, fill = Font(bold=True), PatternFill("solid", fgColor="EEEEEE")
 link = Font(color="0563C1", underline="single")
