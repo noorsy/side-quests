@@ -1,0 +1,23 @@
+{
+  "name": "competitor-mentions",
+  "version": "0.1.0",
+  "description": "Finds every page that mentions a competitor or ranks for \"best tools to X\", trims the off-topic ones and sorts the rest into an outreach sheet: pitch the author, get listed, reply in the thread, or skip.",
+  "skills": [
+    "."
+  ],
+  "author": {
+    "name": "noorsy",
+    "url": "https://github.com/noorsy"
+  },
+  "homepage": "https://github.com/noorsy/side-quests/tree/main/post-launch/competitor-mentions",
+  "repository": "https://github.com/noorsy/side-quests",
+  "license": "MIT",
+  "keywords": [
+    "competitors",
+    "outreach",
+    "backlinks",
+    "seo",
+    "alternatives",
+    "post launch"
+  ]
+}

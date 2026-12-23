@@ -1,0 +1,130 @@
+{
+ "product": "Your product, in one line (e.g. a free Chrome extension that records your screen and shares a link)",
+ "own_domains": [
+  "example.com"
+ ],
+ "pages": 5,
+ "country": "us",
+ "recent_from": "2025",
+ "context_words": [
+  "screen record",
+  "screen-record",
+  "screen capture",
+  "screencast",
+  "recorder",
+  "recording",
+  "async video",
+  "video messag",
+  "chrome extension",
+  "webcam",
+  "share a link",
+  "shareable link",
+  "record your screen"
+ ],
+ "context_min": 3,
+ "off_topic_words": [
+  "knit",
+  "weav",
+  "yarn",
+  "wiring",
+  "harness",
+  "textile",
+  "crochet",
+  "beading",
+  "inkle",
+  "rug ",
+  "loom band",
+  "rainbow loom"
+ ],
+ "competitors": [
+  {
+   "name": "Loom",
+   "domain": "loom.com"
+  },
+  {
+   "name": "Vidyard",
+   "domain": "vidyard.com"
+  },
+  {
+   "name": "Tella",
+   "domain": "tella.tv"
+  },
+  {
+   "name": "Screen Studio",
+   "domain": "screen.studio"
+  },
+  {
+   "name": "Screenity",
+   "domain": "screenity.io"
+  },
+  {
+   "name": "Zight",
+   "domain": "zight.com"
+  },
+  {
+   "name": "Bubbles",
+   "domain": "usebubbles.com"
+  },
+  {
+   "name": "Vmaker",
+   "domain": "vmaker.com"
+  },
+  {
+   "name": "ScreenPal",
+   "domain": "screenpal.com"
+  },
+  {
+   "name": "Screencastify",
+   "domain": "screencastify.com"
+  }
+ ],
+ "vendor_domains": [
+  "atlassian.com",
+  "cap.so",
+  "arcade.software",
+  "screenrec.com",
+  "obsproject.com",
+  "wondershare.com",
+  "movavi.com",
+  "icecreamapps.com"
+ ],
+ "searches": [
+  {
+   "q": "\"loom\" -site:loom.com",
+   "tab": "Competitor mentions",
+   "must_name": "Loom"
+  },
+  {
+   "q": "loom alternatives",
+   "tab": "Alternatives & vs pages"
+  },
+  {
+   "q": "free loom alternative chrome",
+   "tab": "Alternatives & vs pages"
+  },
+  {
+   "q": "loom vs vidyard",
+   "tab": "Alternatives & vs pages"
+  },
+  {
+   "q": "best tools to record your screen",
+   "tab": "Best tools to X"
+  },
+  {
+   "q": "best screen recorder chrome extension",
+   "tab": "Best tools to X"
+  }
+ ],
+ "tab_order": [
+  "Alternatives & vs pages",
+  "Best tools to X",
+  "Competitor mentions"
+ ],
+ "fallback_tab": "Best tools to X",
+ "readme": [
+  "Pages that mention a competitor or rank for 'best tools to X', found with Google (via Serper).",
+  "Priority: 1 = a way in and recent (or a thread/video), 2 = older or no contact yet, 3 = skip.",
+  "Action says what to do with each page. Status and Notes are for you to fill in.",
+  "Contacts are only what the page shows; 'on page' links may be the company's, not the author's."
+ ]
+}

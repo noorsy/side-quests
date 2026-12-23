@@ -5,7 +5,7 @@
     "url": "https://github.com/noorsy"
   },
   "metadata": {
-    "description": "Side Quests: hand your agent the jobs you'd rather not do. Launch videos, product walkthroughs and prediction."
+    "description": "Side Quests: hand your agent the jobs you'd rather not do. Launch videos, product walkthroughs, prediction and competitor mentions."
   },
   "plugins": [
     {
@@ -36,6 +36,13 @@
       },
       "description": "Score new records with the chance of an outcome (who will pay, convert, leave) by learning from past records. Runs locally.",
       "category": "data",
+      "license": "MIT"
+    },
+    {
+      "name": "competitor-mentions",
+      "source": "./post-launch/competitor-mentions",
+      "description": "Finds every page that mentions a competitor or ranks for \"best tools to X\", and sorts them by what to do next. Uses your own Serper key.",
+      "category": "marketing",
       "license": "MIT"
     },
     {
