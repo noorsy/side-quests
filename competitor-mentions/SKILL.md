@@ -95,7 +95,7 @@ mkdir -p final && cp rows.json trimmed.json final/
 python3 -I $S/build_xlsx.py brief.json final   # -> final/results.csv, trimmed.csv, results.xlsx
 ```
 
-It always writes `final/results.csv` (every kept link, with a Tab column) and `final/trimmed.csv`; these
+It always writes `final/results.csv` (every kept link, in tab order) and `final/trimmed.csv`; these
 need nothing installed. The `.xlsx` needs `openpyxl`: if it is missing, the script says so after writing the
 CSVs; run it again with `uv run --with openpyxl python ...`, or ask before installing it.
 

@@ -36,13 +36,13 @@ def tab_of(r):
     return next((x for x in order if x in r["tabs"]), r["tabs"][0])
 
 
-# CSV first: one file with every kept link (a Tab column says which tab it belongs on), one with the trimmed ones.
+# CSV first: one file with every kept link (in tab order), one with the trimmed ones.
 # utf-8-sig so Excel opens accents and dashes correctly.
 with open(os.path.join(out, "results.csv"), "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f)
-    w.writerow(["Tab"] + H)
+    w.writerow(H)
     for r in sorted(rows, key=lambda r: (order.index(tab_of(r)) if tab_of(r) in order else 99, r["priority"], r["rank"])):
-        w.writerow([safe(v) for v in [tab_of(r)] + cells(r)])
+        w.writerow([safe(v) for v in cells(r)])
 with open(os.path.join(out, "trimmed.csv"), "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f)
     w.writerow(["Why it was dropped", "Page title", "URL", "Searches"])

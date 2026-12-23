@@ -191,24 +191,31 @@ for url, hs in hits.items():
         pri = 1
     else:
         pri = 2
-    # --- reachable: is there someone to pitch or a place to act? and one line on why the page is worth it ---
-    on = f"{typ} on {dom}" + (f" by {an}" if an else "")
-    if action.startswith("Skip"):
-        reach, why = "Skip", f"{on}; {action[5:].strip(' ()') or 'not a page that lists tools'}."
-    elif typ in ("Thread / Q&A", "Social post"):
-        reach, why = "Yes, reply in public", f"{on}; anyone can reply, so reachable."
-    elif typ == "Video":
-        reach, why = "Yes, comment or pitch the creator", f"{on}; the channel can be commented on or pitched."
+    # --- reachable: Yes if there's a person to pitch to add you (a named author), a small curated list that takes
+    # submissions, a forum thread you can reply in, or a directory you can list yourself on. Reason always says why, or why not.
+    unread = not read
+    note = "; page not read, judged from the search result" if unread else ""
+    if dom in VENDOR:
+        reach, why = "No", f"{typ} on {dom}; a competitor's own page won't list you, so not reachable."
+    elif typ in ("Social post", "Profile page", "Video", "App store page", "Code repository"):
+        reach, why = "No", f"{typ} on {dom}; social media, store and code pages have no editor to pitch, so not reachable."
+    elif typ == "Thread / Q&A":
+        reach, why = "Yes", f"Forum thread on {dom}; no author to pitch, but anyone can reply, so reachable."
     elif typ == "Directory / review site":
-        reach, why = "Yes, list yourself", f"{on}; you can add your own product there."
+        reach, why = "Yes", f"Large directory {dom}; no author or curator to pitch, but you can list your product yourself, so reachable{note}."
+    elif typ == "Awesome list":
+        reach, why = "Yes", f"Curated list on {dom} that takes pull requests; the maintainer reviews suggestions, so reachable."
     elif action.startswith("Submit"):
-        reach, why = "Yes, form on the page", f"{on}; the page links to a submit/suggest form."
+        reach, why = "Yes", f"Curated listing on {dom} with a submit-a-tool option; small team takes suggestions, so reachable."
+    elif typ in ("Product / landing page", "Docs / help page"):
+        reach, why = "No", f"{typ} on {dom} selling or documenting its own product; not an editorial page, so not reachable{note}."
     elif an:
-        reach, why = "Yes, named author", f"{on}; named author, so reachable."
-    elif p.get("contact"):
-        reach, why = "Yes, contact page", f"{on}; no named author, but the site has a contact page."
+        reach, why = "Yes", f"{typ} on {dom} by {an}; named author, so reachable."
+    elif unread:
+        reach, why = "No", f"{typ} on {dom}; page could not be read, no author confirmed, so not reachable."
     else:
-        reach, why = "Not yet: no author or contact found", f"{on}; no author or contact on the page, find one first."
+        reach, why = "No", (f"{typ} on {dom} credited to no named person; unsure who to pitch, so not reachable"
+                            + ("; the site has a contact page." if p.get("contact") else "."))
     if named:
         why += f" Names {', '.join(named[:4])}{' and more' if len(named) > 4 else ''}."
     rows.append({
