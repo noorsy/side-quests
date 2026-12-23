@@ -1,45 +1,105 @@
 # 🔎 Competitor Mentions
 
-Finds every page that mentions a competitor or ranks for "best tools to X", and sorts them by what to do
-next.
+Finds every page on Google that mentions a competitor or ranks for "best tools to X", and tells you what to
+do with each one.
 
-## What you get
+Give it your product and your competitors. You get back a spreadsheet of the pages where people already
+compare, review and ask about tools like yours. These are the lists to get added to, the threads to reply in,
+the videos to comment on and the authors to pitch.
 
-A spreadsheet (or Google Sheet) with one tab per search group:
+## What it gives you
+
+One spreadsheet (an `.xlsx`, or a Google Sheet if you have the Google Drive connector) with these tabs:
 
 | Tab | What's in it |
 |---|---|
-| Alternatives & vs pages | "Loom alternatives" lists, "Loom vs Vidyard" comparisons, directory alternatives pages |
-| Best tools to X | "best screen recorder for Chrome" style lists |
-| Competitor mentions | every other page that names the competitor: reviews, threads, videos |
-| Trimmed | what was dropped and why, so you can check it |
+| **Read me** | What each tab and column means, and how the list was made |
+| **Alternatives & vs pages** | "Loom alternatives" lists, "Loom vs Vidyard" comparisons, alternatives pages on directories like G2 and Capterra |
+| **Best tools to X** | "Best screen recorder for Chrome" style lists, even ones that don't name your competitor |
+| **Competitor mentions** | Every other page that names the competitor: reviews, pricing write-ups, threads, videos |
+| **Trimmed (spot-check)** | What was dropped and why, so you can check nothing good was thrown away |
 
-Each row has the page, its type, the competitors it names, its Google rank, any contact the page shows, a
-priority, and an action: pitch the author, add your product on the directory, reply in the thread, comment
-on the video, or skip.
+The tab names come from your searches, so you can change them.
 
-## What it does
+### What a row looks like
 
-1. Settles the brief: your product, your competitors, the searches.
-2. Says how many search credits it will use.
-3. Searches Google, reads each page once, drops off-topic ones (a "loom" that's a weaving loom), and sorts
-   the rest.
-4. Spot-checks what it kept and dropped, fixes its rules, then builds the sheet.
+Each page gets a type, a priority and an action:
 
-It never emails anyone or posts anything. You decide.
+| Priority | Action | Type | Page |
+|---|---|---|---|
+| 1 | Reply in the thread (as yourself, helpful first) | Thread / Q&A | "Loom Alternative / Video Sales" on reddit.com/r/sales |
+| 1 | Add our product, mark it an alternative | Directory / review site | "Loom vs Screencastify" on softwareadvice.com |
+| 1 | Comment, or pitch the creator for a review | Video | "Loom: A-Sync Communication Tool - Review" on youtube.com |
+| 2 | Find a contact, then pitch | Review | "Loom Review: Pros, Cons, Features, and Pricing" on thedigitalprojectmanager.com |
+| 3 | Skip (won't list a competitor) | Competitor's own page | loom.com/pricing |
 
-## Install
+### The columns
+
+| Column | What it tells you |
+|---|---|
+| Priority | 1 = recent and there's a way in (or it's a thread or video). 2 = older, or no contact yet. 3 = skip |
+| Action | What to do: pitch the author, add your product on the directory, reply in the thread, comment on the video, submit through the site's form, or skip |
+| Type | Alternatives list, vs page, best-tools list, review, thread, video, directory, social post, competitor's own page... |
+| Page title, URL, Site | The page itself |
+| Author, Author link | Taken from the page's own data, when it has it |
+| LinkedIn on page, Email on page | Only what the page shows. These may be the company's, not the author's. A blank means nothing was found; nothing is guessed |
+| Competitors named | Which of your competitors the page mentions |
+| Published / updated | The date on the page, when it has one |
+| Best Google rank, Searches it showed up in | How high it ranks and for which searches. A page that shows up for many searches is worth more |
+| Page read? | Whether the page was opened. Reddit, YouTube, G2 and others block bots, so those are judged from Google's title and snippet |
+| Status, Notes | Empty, for you to track your outreach |
+
+## How to use it
+
+### 1. Install
+
+In Claude Code:
 
 ```
 /plugin marketplace add noorsy/side-quests
 /plugin install competitor-mentions@side-quests
 ```
 
-## Use it
+### 2. Add your Serper key (once)
 
-> find every page that mentions Loom, my product is a free screen recorder at example.com
+Google results come from [Serper](https://serper.dev), with your own key. Sign up there (it gives free
+credits at sign-up) and copy your API key. Then, in your own terminal:
+
+```
+mkdir -p ~/.config/side-quests && echo 'SERPER_API_KEY=paste-your-key' > ~/.config/side-quests/serper.env
+```
+
+Or set `SERPER_API_KEY` in your environment. The key stays on your computer: the skill never asks for it in
+the chat, never prints it and never writes it into the results.
+
+### 3. Ask
+
+> find every page that mentions Loom. My product is a free screen recorder at example.com
 
 > find "loom alternatives" and "best screen recorder" pages I could get listed on
+
+> where are Vidyard and Tella mentioned? My product is example.com
+
+### 4. What happens next
+
+1. **It settles the brief.** It asks only for what you didn't say: your product in one line, your domain,
+   your competitors, and the words a page about your kind of product would use.
+2. **It proposes the searches** (for example `"loom" -site:loom.com`, `loom alternatives`,
+   `loom vs vidyard`, `best tools to record your screen`) and says how many Serper credits they'll use. If a
+   run is over about 100 credits, it waits for your yes.
+3. **It searches, reads and sorts.** It opens each page once, drops the off-topic ones (a "loom" that's a
+   weaving loom, a job post, a dead redirect) and gives each remaining page a type, priority and action.
+4. **It checks its own work.** Before building the sheet, it looks at what it kept and dropped, fixes its
+   rules if something is wrong, and re-sorts without new searches.
+5. **It hands you the sheet,** with counts per tab, the credits used, and what it couldn't read.
+
+It never emails anyone or posts anything. What to do with the list is up to you.
+
+### 5. Re-run or widen it
+
+Everything is kept in a work folder (`~/serp-work/<topic>-<date>/` by default), including `brief.json`
+with your searches. Ask for more searches or another competitor, and it adds only the new pages to your
+sheet.
 
 ## What it needs
 
@@ -48,21 +108,21 @@ It never emails anyone or posts anything. You decide.
 | Claude Code | It is a Claude Code skill |
 | Python 3.9 or newer | The scripts that search, read and sort the pages |
 | `openpyxl` | Writes the spreadsheet (`uv run --with openpyxl` works without installing it) |
-| A [Serper](https://serper.dev) API key | Google search results. Your own key, kept on your computer |
-
-### Your Serper key
-
-Sign up at [serper.dev](https://serper.dev) (it gives free credits at sign-up) and copy your API key. Then, in
-your own terminal:
-
-```
-mkdir -p ~/.config/side-quests && echo 'SERPER_API_KEY=paste-your-key' > ~/.config/side-quests/serper.env
-```
-
-Or set `SERPER_API_KEY` in your environment. The key stays on your computer: it isn't asked for in the
-chat, printed, or written into the results.
+| A [Serper](https://serper.dev) API key | Google search results, from your own account |
 
 ## What it costs
 
 1 Serper credit per page of 10 Google results. A typical run (20 searches, 5 pages each) uses about 100
 credits. Reading and sorting the pages is free. This skill charges nothing.
+
+## What's in this folder
+
+| File | What it is |
+|---|---|
+| `SKILL.md` | The instructions your agent follows |
+| `scripts/serp.py` | Runs the Google searches through Serper |
+| `scripts/fetch.py` | Opens each page once and pulls out the title, author, date, contacts and competitor names |
+| `scripts/classify.py` | Drops off-topic pages and gives the rest a type, priority and action |
+| `scripts/build_xlsx.py` | Builds the spreadsheet |
+| `examples/brief.json` | An example brief (a screen recorder up against Loom) to copy and change |
+| `references/agent-research-prompt.md` | A prompt for a research agent that finds pages Google search misses |
