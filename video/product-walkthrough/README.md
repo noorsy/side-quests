@@ -2,6 +2,9 @@
 
 An app's address in, one narrated video out: a walkthrough of the whole product, or a tutorial for one task.
 
+An open-source alternative to tools like Clueso for product videos and tutorials. You don't record anything
+yourself: your agent opens the app, finds the steps and records them, on your own computer.
+
 ## What one looks like
 
 Inviting a teammate in [RubricHQ](https://rubrichq.io) (0:31): title card, the steps with zooms, click marks

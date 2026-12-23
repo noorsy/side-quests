@@ -52,7 +52,7 @@ That is the whole setup. Anything a side quest depends on is installed with it.
 *One sentence in, one finished mp4 out. Rendered on your own computer with your own Claude.*
 
 *   [🚀 Launch Video](video/launch-video/) - A skill that turns your product's website into a 30 to 60 second launch video. For example, give it your site's address, and it reads the site, writes a hook, problem, fix story, and builds animated scenes in your own colours, fonts and logo, with music and sound effects. Use it for your product launch, your launch posts and your home page<br>`product launch` `post launch` `social`
-*   [🧭 Product Walkthrough / Tutorials](video/product-walkthrough/) - A skill that records your web app and turns it into a narrated video: a walkthrough of the whole product, or a tutorial for one task. For example, give it your app's address and "how to invite a teammate", log in yourself, and it finds the steps, records them and adds the voice, zooms, click marks, captions and chapters. Use the videos for onboarding, help docs and demos<br>`onboarding` `help docs` `demos` `post launch`
+*   [🧭 Product Walkthrough / Tutorials](video/product-walkthrough/) - A skill that records your web app and turns it into a narrated video: a walkthrough of the whole product, or a tutorial for one task. For example, give it your app's address and "how to invite a teammate", log in yourself, and it finds the steps, records them and adds the voice, zooms, click marks, captions and chapters. Use the videos for onboarding, help docs and demos. An open-source alternative to tools like Clueso, running on your own computer<br>`onboarding` `help docs` `demos` `post launch`
 
 ### 🔮 Prediction and data
 
