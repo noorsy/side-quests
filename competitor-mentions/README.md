@@ -9,7 +9,11 @@ the videos to comment on and the authors to pitch.
 
 ## What it gives you
 
-One spreadsheet (an `.xlsx`, or a Google Sheet if you have the Google Drive connector) with these tabs:
+One Excel spreadsheet (`results.xlsx`), or a Google Sheet if you have the Google Drive connector. Every
+link in it is clickable (the page, the author, LinkedIn, email), each tab has filters so you can sort by
+priority or action, and dead pages (404, 410, or redirected to a home page) are already taken out.
+
+The tabs:
 
 | Tab | What's in it |
 |---|---|
@@ -46,7 +50,7 @@ Each page gets a type, a priority and an action:
 | Competitors named | Which of your competitors the page mentions |
 | Published / updated | The date on the page, when it has one |
 | Best Google rank, Searches it showed up in | How high it ranks and for which searches. A page that shows up for many searches is worth more |
-| Page read? | Whether the page was opened. Reddit, YouTube, G2 and others block bots, so those are judged from Google's title and snippet |
+| Page check | Whether the page loads: "yes, read"; "blocked us (HTTP 403)", which usually still opens in a browser; "not checked" for Reddit, YouTube, G2 and other sites that block bots, judged from Google's title and snippet instead; or "could not load" with the reason |
 | Status, Notes | Empty, for you to track your outreach |
 
 ## How to use it
@@ -87,8 +91,8 @@ the chat, never prints it and never writes it into the results.
 2. **It proposes the searches** (for example `"loom" -site:loom.com`, `loom alternatives`,
    `loom vs vidyard`, `best tools to record your screen`) and says how many Serper credits they'll use. If a
    run is over about 100 credits, it waits for your yes.
-3. **It searches, reads and sorts.** It opens each page once, drops the off-topic ones (a "loom" that's a
-   weaving loom, a job post, a dead redirect) and gives each remaining page a type, priority and action.
+3. **It searches, reads and sorts.** It opens each page once, drops dead links and off-topic pages (a
+   "loom" that's a weaving loom, a job post) and gives each remaining page a type, priority and action.
 4. **It checks its own work.** Before building the sheet, it looks at what it kept and dropped, fixes its
    rules if something is wrong, and re-sorts without new searches.
 5. **It hands you the sheet,** with counts per tab, the credits used, and what it couldn't read.

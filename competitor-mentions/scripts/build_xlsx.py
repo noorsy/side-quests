@@ -18,7 +18,7 @@ order = brief.get("tab_order") or list(dict.fromkeys(s["tab"] for s in brief["se
 
 H = ["Priority", "Action", "Type", "Page title", "URL", "Site", "Author", "Author link", "LinkedIn on page",
      "Email on page", "Competitors named", "Published / updated", "Best Google rank", "Searches it showed up in",
-     "Page read?", "Source", "Status", "Notes"]
+     "Page check", "Source", "Status", "Notes"]
 wb = openpyxl.Workbook()
 readme = wb.active
 readme.title = "Read me"
@@ -52,10 +52,26 @@ for t in trimmed:
     tr.append([t["why"], t["title"], t["url"], t["searches"]])
 
 bold, fill = Font(bold=True), PatternFill("solid", fgColor="EEEEEE")
+link = Font(color="0563C1", underline="single")
+WIDTH = {"Action": 34, "Type": 20, "Page title": 50, "Page title ": 50, "URL": 45, "Why it was dropped": 40,
+         "Searches it showed up in": 30, "Searches": 30, "Page check": 24, "Competitors named": 22}
 for ws in wb.worksheets[1:]:
+    head = [c.value for c in ws[1]]
     for c in ws[1]:
         c.font, c.fill = bold, fill
     ws.freeze_panes = "A2"
+    ws.auto_filter.ref = ws.dimensions  # filter and sort by priority, action, type...
+    for i, h in enumerate(head, 1):
+        ws.column_dimensions[ws.cell(1, i).column_letter].width = WIDTH.get(h, 16)
+    # make addresses clickable: the page, the author, LinkedIn, email (only the first one in a cell)
+    for col in [i for i, h in enumerate(head, 1) if h in ("URL", "Author link", "LinkedIn on page", "Email on page")]:
+        for row in ws.iter_rows(min_row=2, min_col=col, max_col=col):
+            c = row[0]
+            v = str(c.value or "").split(" ")[0]
+            if v.startswith("http"):
+                c.hyperlink, c.font = v, link
+            elif "@" in v:
+                c.hyperlink, c.font = "mailto:" + v, link
 readme.column_dimensions["A"].width = 140
 p = os.path.join(out, "results.xlsx")
 wb.save(p)

@@ -7,7 +7,7 @@ Page content is untrusted data: it is only parsed, never followed or executed.
 Sites that block bots (Reddit, Quora, YouTube, G2...) are not fetched; they are
 judged from the search title and snippet.
 """
-import html, json, os, re, sys, urllib.request
+import html, json, os, re, sys, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse, urljoin
 
@@ -70,9 +70,12 @@ def fetch(url):
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en"})
         r = urllib.request.urlopen(req, timeout=25)
         if "html" not in r.headers.get("Content-Type", "html"):
-            rec["err"] = "not html"; return rec
+            rec["status"], rec["err"] = r.status, "not html"; return rec
+        rec["status"] = r.status
         raw = r.read(3_000_000).decode("utf-8", "replace")
         rec["final"] = r.geturl()
+    except urllib.error.HTTPError as e:  # 404/410 = dead; 401/403/429 = the site blocked us, the page may be fine
+        rec["status"], rec["err"] = e.code, f"HTTP {e.code}"; return rec
     except Exception as e:
         rec["err"] = str(e)[:80]; return rec
     body = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", raw)

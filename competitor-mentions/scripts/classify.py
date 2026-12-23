@@ -109,6 +109,12 @@ for url, hs in hits.items():
 
     def drop(why):
         trimmed.append({"url": url, "title": title[:150], "searches": "; ".join(queries), "why": why})
+    st = p.get("status")
+    if st in (404, 410):
+        drop(f"Dead page (HTTP {st})"); continue
+    fin = urlparse(p.get("final") or url)
+    if p.get("final") and path not in ("", "/") and fin.path.rstrip("/") == "" :
+        drop("Redirects to a home page (the page is gone)"); continue
 
     # --- trim: things that are never useful ---
     if dom in OWN:
@@ -190,7 +196,9 @@ for url, hs in hits.items():
         "title": title[:160], "url": url, "site": dom, "author": an, "author_link": au,
         "linkedin": " ".join(p.get("linkedin", [])[:2]), "email": " ".join(p.get("mailto", [])[:2]),
         "named": ", ".join(named), "date": date, "rank": best["rank"], "searches": "; ".join(queries),
-        "read": "yes" if read else ("not fetched" if "skip" in p else "failed" if "err" in p else "thin page"),
+        "read": ("yes, read" if read else "not checked (site blocks bots)" if "skip" in p
+                 else f"blocked us (HTTP {st}), may still work in a browser" if st in (401, 403, 429)
+                 else f"could not load ({p['err']})" if "err" in p else "loads, little text"),
     })
 
 rows.sort(key=lambda r: (r["priority"], r["rank"]))
