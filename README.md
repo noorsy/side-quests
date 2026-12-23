@@ -52,7 +52,7 @@ That is the whole setup. Anything a side quest depends on is installed with it.
 *One sentence in, one finished mp4 out. Rendered on your own computer with your own Claude, by
 [Clapper Open Source](https://github.com/TryClapper/clapper).*
 
-*   [🚀 Launch Video](video/launch-video/) - Reads your product's website, settles the length and the price with you, then makes a 30 to 60 second launch video in your site's own colours, fonts and logo
+*   [🚀 Launch Video](video/launch-video/) - Reads your product's website, then makes a 30 to 60 second launch video in your site's own colours, fonts and logo
 *   [🧭 Product Walkthrough](video/product-walkthrough/) - Plans a tour of 3 to 5 stops through your web app, then records and narrates it, looking only and never changing your account
 
 ### 🔮 Prediction and data
