@@ -59,7 +59,7 @@ That is the whole setup. Anything a side quest depends on is installed with it.
 
 *Answers "how likely is this to happen?" from your own past records. Runs on your computer.*
 
-*   [🎯 Foresight](https://github.com/noorsy/foresight) - A skill you give past records to, so it can learn from them and predict the outcome for new records. For example, give it last year's accounts with who paid and who didn't, and it tells you how likely each new account is to pay. You can then send the accounts most likely to pay to your best agents, and use a different strategy for each group
+*   [🎯 Foresight](https://github.com/noorsy/foresight) - A skill you give past records to, so it can learn from them and predict the outcome for new records, using the patterns and attributes that gave the best results in the past. For example, give it last year's accounts with who paid and who didn't, and it tells you how likely each new account is to pay. You can then send the accounts most likely to pay to your best agents, and use a different strategy for each group
 
 ## 🧩 What a side quest is
 
