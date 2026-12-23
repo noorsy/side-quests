@@ -109,7 +109,7 @@ for url, hs in hits.items():
 
     def drop(why):
         trimmed.append({"url": url, "title": title[:150], "searches": "; ".join(queries), "why": why})
-    st = p.get("status")
+    st = p.get("status") or next((int(m) for m in re.findall(r"HTTP(?: Error)? (\d{3})", p.get("err", ""))), None)
     if st in (404, 410):
         drop(f"Dead page (HTTP {st})"); continue
     fin = urlparse(p.get("final") or url)

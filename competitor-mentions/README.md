@@ -37,6 +37,11 @@ Each page gets a type, a priority and an action:
 | 2 | Find a contact, then pitch | Review | "Loom Review: Pros, Cons, Features, and Pricing" on thedigitalprojectmanager.com |
 | 3 | Skip (won't list a competitor) | Competitor's own page | loom.com/pricing |
 
+**See a sample:** [`examples/sample-output.csv`](examples/sample-output.csv) has 21 real rows from a run for a
+screen recorder up against Loom (one row from each kind of page, all tabs in one file). The author, LinkedIn
+and email columns are left blank in the sample to keep people's details out of a public repo; your own run
+fills them in wherever the page shows them.
+
 ### The columns
 
 | Column | What it tells you |
@@ -52,6 +57,26 @@ Each page gets a type, a priority and an action:
 | Best Google rank, Searches it showed up in | How high it ranks and for which searches. A page that shows up for many searches is worth more |
 | Page check | Whether the page loads: "yes, read"; "blocked us (HTTP 403)", which usually still opens in a browser; "not checked" for Reddit, YouTube, G2 and other sites that block bots, judged from Google's title and snippet instead; or "could not load" with the reason |
 | Status, Notes | Empty, for you to track your outreach |
+
+## What you can do with it
+
+The skill finds and sorts the pages. What you do with them is up to you; here is what the list is good for.
+
+| Goal | How the list helps |
+|---|---|
+| **Get added to "best X" and "alternatives" lists** | Each listicle has an author or a contact page. Pitch them to add your product. Lists updated in the last year come first, because their authors still maintain them |
+| **Get reviewed** | Review pages and YouTube reviews of your competitor are written by people who already review tools like yours. Offer them early access or a walkthrough |
+| **Get into "X vs Y" comparisons** | Comparison authors often add a third option or write a new "X vs your product" page |
+| **Get listed on directories** | G2, Capterra, Software Advice, AlternativeTo and similar pages are marked "Add our product, mark it an alternative": list your product there and link it to the competitor |
+| **Join the conversation** | Reddit, Quora and Indie Hackers threads where people ask "what should I use instead of X?" Reply as yourself, help first, and mention your product only where it fits |
+| **Work with creators** | Videos and LinkedIn posts about your competitor show who makes content for your buyers: comment, or pitch them for a review or a sponsored video |
+| **Earn backlinks (SEO)** | Every page that adds you is a link from a page that already ranks for your competitor's name |
+| **Write your own pages** | The searches and titles show what people look for ("loom alternative for teachers", "free loom alternative mac"). Write your own alternatives and vs pages for those |
+| **Study the market** | "Competitors named" shows who gets listed next to whom, and how often. "Best Google rank" shows which pages your buyers actually see |
+| **Track it over time** | Re-run it every month or so to find new pages and see whether the lists you pitched now include you |
+
+Claude can draft the pitch for each author or the reply for each thread from the sheet, but it never sends or
+posts anything: you read, edit and send.
 
 ## How to use it
 
@@ -129,4 +154,5 @@ credits. Reading and sorting the pages is free. This skill charges nothing.
 | `scripts/classify.py` | Drops off-topic pages and gives the rest a type, priority and action |
 | `scripts/build_xlsx.py` | Builds the spreadsheet |
 | `examples/brief.json` | An example brief (a screen recorder up against Loom) to copy and change |
+| `examples/sample-output.csv` | 21 sample rows from a real run, contacts left blank |
 | `references/agent-research-prompt.md` | A prompt for a research agent that finds pages Google search misses |
