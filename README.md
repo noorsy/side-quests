@@ -5,9 +5,7 @@
 
 <div align="center">
 
-A collection of ready-made skills for Claude Code. Each one takes a whole job off your plate: make a launch
-video, record a product tutorial, find every page that mentions your competitors, or predict which accounts
-will pay.
+Hi, I'm Noor 👋 Throughout my product management and entrepreneurial journey I kept running into the same obstacles. Each time, I built a ready-made skill for Claude Code to get past it. They're collected here so you can use them too, across launching, marketing, growth and prediction.
 
 **Free and open source.** One line to install, one sentence to use.
 
