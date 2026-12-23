@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="Side Quests. Single-purpose skills for your coding agent.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="Side Quests. Hand your agent the jobs you&#39;d rather not do.">
   <rect width="1280" height="360" rx="18" fill="#11131a"/>
   <g fill="#1b1f2b">
     <rect x="64" y="56" width="8" height="8"/><rect x="1208" y="56" width="8" height="8"/>
@@ -11,5 +11,5 @@
   </g>
   <text x="640" y="196" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="104" font-weight="800" letter-spacing="6" fill="#f5f1e6">SIDE QUESTS</text>
   <rect x="440" y="222" width="400" height="4" fill="#f2c14e"/>
-  <text x="640" y="272" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" fill="#a9b0c3">Single-purpose skills for your coding agent</text>
+  <text x="640" y="272" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" fill="#a9b0c3">Hand your agent the jobs you&#39;d rather not do</text>
 </svg>

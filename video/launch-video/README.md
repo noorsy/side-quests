@@ -9,10 +9,9 @@ fonts, logo and story, with music and sound effects.*
 
 ## What it does
 
-1. Checks that Clapper is installed, and tells you the two lines to add it if not.
-2. Settles the brief: your website, the whole product or one feature, 30 or 60 seconds.
-3. Tells you the price and waits for your yes.
-4. Hands over to [Clapper Open Source](https://github.com/TryClapper/clapper), which writes the story, shows
+1. Settles the brief: your website, the whole product or one feature, 30 or 60 seconds.
+2. Tells you the price and waits for your yes.
+3. Hands over to [Clapper Open Source](https://github.com/TryClapper/clapper), which writes the story, shows
    you the storyboard, and renders the mp4.
 
 ## Install
@@ -20,9 +19,6 @@ fonts, logo and story, with music and sound effects.*
 ```
 /plugin marketplace add noorsy/side-quests
 /plugin install launch-video@side-quests
-
-/plugin marketplace add TryClapper/clapper
-/plugin install clapper@clapper
 ```
 
 ## Use it
@@ -36,9 +32,8 @@ fonts, logo and story, with music and sound effects.*
 | Need | Why |
 |---|---|
 | Claude Code | It is a Claude Code skill |
-| The Clapper plugin | It makes the video |
-| Node 20 or newer and ffmpeg | Clapper renders with them |
-| An internet connection | Clapper fetches its video-making instructions each time |
+| Node 20 or newer and ffmpeg | The video is rendered with them |
+| An internet connection | The video-making instructions are fetched each time |
 
 ## What it costs
 

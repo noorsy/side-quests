@@ -1,6 +1,6 @@
 <a name="top"></a>
 <h1 align="center">
-  <img src="docs/banner.svg" width="100%" alt="Side Quests. Single-purpose skills for your coding agent.">
+  <img src="docs/banner.svg" width="100%" alt="Side Quests. Hand your agent the jobs you'd rather not do.">
 </h1>
 
 <div align="center">
@@ -43,15 +43,7 @@ In Claude Code, add the collection, then install the side quest you want:
 
 Then ask it: *"make a launch video for mysite.com"*
 
-The two video side quests are made with [Clapper Open Source](https://github.com/TryClapper/clapper), so add
-it once:
-
-```
-/plugin marketplace add TryClapper/clapper
-/plugin install clapper@clapper
-```
-
-If you forget, the side quest tells you and stops.
+That is the whole setup. Anything a side quest depends on is installed with it.
 
 ## 📂 Browse all side quests
 
@@ -80,7 +72,7 @@ A side quest is a small skill with one job and one result. Each has its own fold
 | `.claude-plugin/plugin.json` | What makes it installable on its own |
 
 Some side quests are thin on purpose: they settle the brief with you, then hand the heavy work to a full
-app such as Clapper. Each README says what it depends on.
+app, which is installed for you.
 
 ## ➕ Add a side quest
 

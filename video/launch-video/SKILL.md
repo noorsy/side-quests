@@ -1,6 +1,6 @@
 ---
 name: launch-video
-description: Use when someone asks for a launch video, promo video, product video, announcement video or "a video for my landing page" for a software product that has a website. Needs the Clapper plugin; says how to add it when it is missing.
+description: Use when someone asks for a launch video, promo video, product video, announcement video or "a video for my landing page" for a software product that has a website. The Clapper plugin it needs installs with it.
 ---
 
 # Launch video
@@ -15,11 +15,11 @@ Look in your available skills for `clapper:launch-video`.
 
 If it is not there, say exactly this and stop:
 
-> This needs the Clapper plugin. In Claude Code, run these two lines, then ask me again:
+> The video engine this needs is missing. It normally installs with this skill. In Claude Code, run this
+> line, then ask me again:
 >
 > ```
-> /plugin marketplace add TryClapper/clapper
-> /plugin install clapper@clapper
+> /plugin install clapper@side-quests
 > ```
 
 Make the video with Clapper or not at all. A video built another way (Remotion from scratch, screenshots

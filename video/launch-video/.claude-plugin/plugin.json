@@ -1,11 +1,25 @@
 {
   "name": "launch-video",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "One sentence in, one 30 to 60 second launch video out. Settles the brief and the price, then makes the video with Clapper Open Source.",
-  "skills": ["."],
-  "author": { "name": "noorsy", "url": "https://github.com/noorsy" },
+  "skills": [
+    "."
+  ],
+  "author": {
+    "name": "noorsy",
+    "url": "https://github.com/noorsy"
+  },
   "homepage": "https://github.com/noorsy/side-quests/tree/main/video/launch-video",
   "repository": "https://github.com/noorsy/side-quests",
   "license": "MIT",
-  "keywords": ["video", "launch video", "promo video", "product video", "clapper"]
+  "keywords": [
+    "video",
+    "launch video",
+    "promo video",
+    "product video",
+    "clapper"
+  ],
+  "dependencies": [
+    "clapper"
+  ]
 }

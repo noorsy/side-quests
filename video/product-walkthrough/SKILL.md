@@ -1,6 +1,6 @@
 ---
 name: product-walkthrough
-description: Use when someone asks for a product walkthrough, product tour, guided tour, overview video or demo video of a whole web app, as opposed to a how-to for one task. Needs the Clapper plugin; says how to add it when it is missing.
+description: Use when someone asks for a product walkthrough, product tour, guided tour, overview video or demo video of a whole web app, as opposed to a how-to for one task. The Clapper plugin it needs installs with it.
 ---
 
 # Product walkthrough
@@ -16,11 +16,11 @@ Look in your available skills for `clapper:walkthrough-video`. Older installs na
 
 If it is not there, say exactly this and stop:
 
-> This needs the Clapper plugin. In Claude Code, run these two lines, then ask me again:
+> The video engine this needs is missing. It normally installs with this skill. In Claude Code, run this
+> line, then ask me again:
 >
 > ```
-> /plugin marketplace add TryClapper/clapper
-> /plugin install clapper@clapper
+> /plugin install clapper@side-quests
 > ```
 
 Make the video with Clapper or not at all.

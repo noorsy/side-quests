@@ -1,8 +1,11 @@
 {
   "name": "side-quests",
-  "owner": { "name": "noorsy", "url": "https://github.com/noorsy" },
+  "owner": {
+    "name": "noorsy",
+    "url": "https://github.com/noorsy"
+  },
   "metadata": {
-    "description": "Side quests for your coding agent: single-purpose skills for launch videos, product walkthroughs and prediction."
+    "description": "Side Quests: hand your agent the jobs you'd rather not do. Launch videos, product walkthroughs and prediction."
   },
   "plugins": [
     {
@@ -10,21 +13,41 @@
       "source": "./video/launch-video",
       "description": "One sentence in, one 30 to 60 second launch video out. Made with Clapper Open Source.",
       "category": "video",
-      "license": "MIT"
+      "license": "MIT",
+      "dependencies": [
+        "clapper"
+      ]
     },
     {
       "name": "product-walkthrough",
       "source": "./video/product-walkthrough",
       "description": "An app's address in, one narrated tour of the product out. Made with Clapper Open Source.",
       "category": "video",
-      "license": "MIT"
+      "license": "MIT",
+      "dependencies": [
+        "clapper"
+      ]
     },
     {
       "name": "foresight",
-      "source": { "source": "github", "repo": "noorsy/foresight" },
+      "source": {
+        "source": "github",
+        "repo": "noorsy/foresight"
+      },
       "description": "Score new records with the chance of an outcome (who will pay, convert, leave) by learning from past records. Runs locally.",
       "category": "data",
       "license": "MIT"
+    },
+    {
+      "name": "clapper",
+      "source": {
+        "source": "github",
+        "repo": "TryClapper/clapper"
+      },
+      "description": "Clapper Open Source: makes the videos for the video side quests. Installed for you with them.",
+      "category": "video",
+      "license": "AGPL-3.0-only",
+      "homepage": "https://github.com/TryClapper/clapper"
     }
   ]
 }
