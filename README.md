@@ -5,7 +5,9 @@
 
 <div align="center">
 
-Skills that each do one job for you: a launch video, a product walkthrough, a scored list of who will pay.
+A collection of ready-made skills for Claude Code. Each one takes a whole job off your plate: make a launch
+video, record a product tutorial, find every page that mentions your competitors, or predict which accounts
+will pay.
 
 **Free and open source.** One line to install, one sentence to use.
 
