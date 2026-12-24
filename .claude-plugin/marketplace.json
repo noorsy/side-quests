@@ -5,7 +5,7 @@
     "url": "https://github.com/noorsy"
   },
   "metadata": {
-    "description": "Side Quests: hand your agent the jobs you'd rather not do. Launch videos, product walkthroughs, prediction and competitor mentions."
+    "description": "Side Quests: hand your agent the jobs you'd rather not do. Launch videos, product walkthroughs, help articles, prediction and competitor mentions."
   },
   "plugins": [
     {
@@ -23,6 +23,16 @@
       "source": "./product-walkthrough",
       "description": "Records your web app and turns it into a narrated video: a walkthrough of the whole product, or a tutorial for one task. Made with Clapper Open Source.",
       "category": "video",
+      "license": "MIT",
+      "dependencies": [
+        "clapper"
+      ]
+    },
+    {
+      "name": "help-articles",
+      "source": "./help-articles",
+      "description": "Writes a help article, how-to, changelog, release notes or training guide for a task in your web app, with boxed and numbered screenshots. Made with Clapper Open Source.",
+      "category": "docs",
       "license": "MIT",
       "dependencies": [
         "clapper"
@@ -58,7 +68,7 @@
         "source": "github",
         "repo": "TryClapper/clapper"
       },
-      "description": "Clapper Open Source: makes the videos for the video side quests. Installed for you with them.",
+      "description": "Clapper Open Source: makes the videos and articles for the side quests that need it. Installed for you with them.",
       "category": "video",
       "license": "AGPL-3.0-only",
       "homepage": "https://github.com/TryClapper/clapper"

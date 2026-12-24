@@ -1,0 +1,28 @@
+{
+  "name": "help-articles",
+  "version": "0.1.0",
+  "description": "Writes a help article, how-to, changelog, release notes or training guide for a task in your web app, with boxed and numbered screenshots. Made with Clapper Open Source.",
+  "skills": [
+    "."
+  ],
+  "author": {
+    "name": "noorsy",
+    "url": "https://github.com/noorsy"
+  },
+  "homepage": "https://github.com/noorsy/side-quests/tree/main/help-articles",
+  "repository": "https://github.com/noorsy/side-quests",
+  "license": "MIT",
+  "keywords": [
+    "help article",
+    "how-to",
+    "documentation",
+    "help center",
+    "changelog",
+    "release notes",
+    "screenshots",
+    "clapper"
+  ],
+  "dependencies": [
+    "clapper"
+  ]
+}
