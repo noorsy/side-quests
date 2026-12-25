@@ -11,6 +11,16 @@ Hi, I'm Noor 👋 Throughout my product management and entrepreneurial journey I
 
 [🚀 Run one now](#-run-one-now) · [📂 All side quests](#-browse-all-side-quests) · [📦 Apps](#-apps) · [➕ Add your own](#-add-a-side-quest)
 
+<!-- Keep these links. Translations will automatically update with the README. -->
+<a href="https://zdoc.app/de/noorsy/side-quests">Deutsch</a> | 
+<a href="https://zdoc.app/es/noorsy/side-quests">Español</a> | 
+<a href="https://zdoc.app/fr/noorsy/side-quests">Français</a> | 
+<a href="https://zdoc.app/ja/noorsy/side-quests">日本語</a> | 
+<a href="https://zdoc.app/ko/noorsy/side-quests">한국어</a> | 
+<a href="https://zdoc.app/pt/noorsy/side-quests">Português</a> | 
+<a href="https://zdoc.app/ru/noorsy/side-quests">Русский</a> | 
+<a href="https://zdoc.app/zh/noorsy/side-quests">中文</a>
+
 </div>
 
 ## Featured side quests
