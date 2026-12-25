@@ -45,6 +45,14 @@ Then ask it: *"make a launch video for mysite.com"*
 
 That is the whole setup. Anything a side quest depends on is installed with it.
 
+Prefer the [skills](https://www.skills.sh) installer? This adds the side quests kept in this repo:
+
+```
+npx skills add noorsy/side-quests
+```
+
+The video and article ones also need the Clapper plugin, which this route doesn't install. They tell you how to add it.
+
 ## 📂 Browse all side quests
 
 ### 🎬 Show your product

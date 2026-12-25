@@ -49,6 +49,17 @@
       "license": "MIT"
     },
     {
+      "name": "polish-recording",
+      "source": {
+        "source": "github",
+        "repo": "noorsy/polish-recording"
+      },
+      "description": "Turns a screen recording with your voice into a polished video, on your own machine. Nothing is uploaded.",
+      "category": "video",
+      "license": "AGPL-3.0-only",
+      "homepage": "https://github.com/noorsy/polish-recording"
+    },
+    {
       "name": "competitor-mentions",
       "source": "./competitor-mentions",
       "description": "Finds every page that mentions a competitor or ranks for \"best tools to X\", and sorts them by what to do next: get backlinks, reviews and listings. Uses your own Serper key.",
