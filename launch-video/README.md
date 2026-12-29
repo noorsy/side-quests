@@ -23,7 +23,7 @@ effects.
 
 ## What it does
 
-1. Settles the brief: your website, the whole product or one feature, 30 or 60 seconds.
+1. Settles the brief: your website, and 30 or 60 seconds. The video covers the whole product.
 2. Tells you the price and waits for your yes.
 3. Writes the story, shows you the storyboard, and renders the mp4.
 
@@ -38,7 +38,7 @@ effects.
 
 > make a launch video for mysite.com
 
-> make a 60 second launch video for mysite.com about the new export feature
+> make a 60 second launch video for mysite.com
 
 ## What it needs
 

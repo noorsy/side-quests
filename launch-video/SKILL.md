@@ -27,14 +27,16 @@ and ffmpeg, a slideshow) is a different product from the one this skill promises
 
 ## 2. Settle the brief
 
-The brief has three parts. Take each from what the person already said; ask only for what is missing, in
+The brief has two parts. Take each from what the person already said; ask only for what is missing, in
 one message.
 
 | Part | Choices | If they don't say |
 |---|---|---|
 | Website | the product's public address | ask; nothing can start without it |
-| Subject | the whole product, or one feature | the whole product |
 | Length | 30 or 60 seconds | 30 seconds |
+
+The video covers the whole product. If they ask for a video about one feature, tell them Clapper Open Source
+makes whole-product videos only, and ask if they want that instead.
 
 ## 3. Say the price, get a yes
 
@@ -48,7 +50,7 @@ Start only after they say yes.
 
 ## 4. Hand over
 
-Invoke the `clapper:launch-video` skill with the brief (website, subject, length) and follow it exactly
+Invoke the `clapper:launch-video` skill with the brief (website, length) and follow it exactly
 and in full from there. It owns the story, the look, the render and picking up a video that stopped part
 way. If it says Clapper needs an internet connection, pass that on in its words and stop.
 

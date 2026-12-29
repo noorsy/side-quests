@@ -50,4 +50,8 @@ recording.
 | Node 20 or newer and ffmpeg | The video is rendered with them |
 | An account in the app | You log in yourself, in a browser window on your computer |
 
+A button that sends, saves, deletes or buys is never pressed a second time for the recording: the video shows it
+and points at it, and stops there if the next step needs it pressed. It works best on tasks you can show by
+opening and clicking through pages.
+
 The video shows your account as it is. For a public video, record from a test account.

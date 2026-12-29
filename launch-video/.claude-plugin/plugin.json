@@ -1,6 +1,6 @@
 {
   "name": "launch-video",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "One sentence in, one 30 to 60 second launch video out. Settles the brief and the price, then makes the video with Clapper Open Source.",
   "skills": [
     "."

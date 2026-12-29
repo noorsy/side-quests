@@ -69,4 +69,8 @@ Then change it in plain words:
 | ffmpeg | The screenshots are cut from the recording with it |
 | An account in the app | You log in yourself, in a browser window on your computer |
 
+A button that sends, saves, deletes or buys is never pressed a second time for the recording: the article shows it
+and points at it, and stops there if the next step needs it pressed. It works best on tasks you can show by
+opening and clicking through pages.
+
 The screenshots show your account as it is. For a public article, record from a test account.
